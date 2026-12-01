@@ -2,13 +2,13 @@
 
 https://ohno.github.io/sawareru-kakuzuhyo/
 
-The *RIKEN Touchable Nuclide Chart* (RIKENさわれる核図表) is an interactive 3D chart of about 3,400 nuclides in the colors of RIKEN's LEGO® chart of nuclides: rotate it, zoom in, and point at a box to see the half-life, the decay modes and where the decays lead. The interface is in Japanese and English (chosen from the browser's language; the button at the right end of the toolbar switches it), and a walking mode (`w` key) lets you roll and jump across the chart as a little ball (press jump again and again to fly), collecting stars over the doubly magic nuclei. It was made at the RIKEN TRIP Hackathon of fiscal year 2026 by the 元素変換 (element transmutation) team; the code is under the [MIT License](LICENSE), and the data sources are listed in [data/README.md](data/README.md).
+The *RIKEN Touchable Nuclide Chart* (RIKENさわれる核図表) is an interactive 3D chart of 3,558 nuclides in the colors of RIKEN's LEGO® chart of nuclides: rotate it, zoom in, and point at a box to see the half-life, the decay modes and where the decays lead. The interface is in Japanese and English (chosen from the browser's language; the button at the right end of the toolbar switches it), and a walking mode (`w` key) lets you roll and jump across the chart as a little ball (press jump again and again to fly), collecting stars over the doubly magic nuclei. It was made at the RIKEN TRIP Hackathon of fiscal year 2026 by the 元素変換 (element transmutation) team; the code is under the [MIT License](LICENSE), and the data sources are listed in [data/README.md](data/README.md).
 
 # RIKENさわれる核図表
 
 https://ohno.github.io/sawareru-kakuzuhyo/
 
-約 3,400 種の原子核を、理研の「レゴブロックで見る核図表」の配色で立体に並べた核図表です。ブラウザで回して、近づいて、箱にふれると、半減期や崩壊のゆくえがわかります。
+3,558 種の原子核を、理研の「レゴブロックで見る核図表」の配色で立体に並べた核図表です。ブラウザで回して、近づいて、箱にふれると、半減期や崩壊のゆくえがわかります。
 
 ## できること
 
@@ -36,7 +36,7 @@ Python 3 を使用します。`build.py` は、未発見の原子核と安定の
 
 ## データとライセンス
 
-データの出典は [data/README.md](data/README.md) にあります（アプリの「データの出典」にも同じ表が出ます）。プログラムと、このアプリのために書いた文章（元素の紹介、特徴的な同位体、核燃料サイクルの説明）は [MIT ライセンス](LICENSE)、そのほかのデータはそれぞれの出典の条件に従います。アイコンは Feather（MIT）と Lucide（ISC）にもとづきます（[THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES)）。LEGO®（レゴ®）はレゴグループの商標です。このアプリはレゴグループが後援・承認したものではありません。
+データの出典は [data/README.md](data/README.md) にあります（アプリの「データの出典」にも同じ表が出ます）。プログラムと、このアプリのために書いた文章（元素の紹介、特徴的な同位体、核燃料サイクルの説明）は [MIT ライセンス](LICENSE)、そのほかのデータはそれぞれの出典の条件に従います。アイコンは Tabler Icons（MIT）にもとづきます（[THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES)）。LEGO®（レゴ®）はレゴグループの商標です。このアプリはレゴグループが後援・承認したものではありません。
 
 誤りや不具合にお気づきのときは、[Issues](https://github.com/ohno/sawareru-kakuzuhyo/issues) でお知らせください。
 
