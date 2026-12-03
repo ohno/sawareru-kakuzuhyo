@@ -336,7 +336,7 @@ function chainFlowHtml(idx, graph, route) {
       'After spontaneous fission (SF), the chain follows one example fragment as a rough guide (the heavy peak at A ≈ 140, or an even split for A ≳ 256; charge from the UCD approximation). Real fission gives many different nuclei and also releases neutrons.')}</p>`
     : '';
   const total = tr(`全 ${path.length - 1} 段の崩壊（中間を省略）`, `${path.length - 1} decay steps in all (the middle ones left out)`);
-  // a step whose branch is not surely the largest (only limits, or no value: ²³²Pu, α < 20 % beside EC ?) makes the
+  // a step whose branch is not surely the largest (only limits, or no value: ²³⁰Np, β⁺ < 97 % beside α > 3 %) makes the
   // whole path one example of where the decays may go
   const unsure = path.some((s) => s.unsure)
     ? `<p class="flow-caveat"><b>${FLOW_EXAMPLE}</b>${tr(

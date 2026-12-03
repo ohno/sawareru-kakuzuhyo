@@ -18,6 +18,8 @@ const DELAYED = {
   'B-': ['B-n', 'B-2n', 'B-3n', 'B-4n', 'B-p', 'B-d', 'B-t', 'B-A', 'B-SF'],
   'B+': ['B+p', 'B+2p', 'B+3p', 'B+A', 'B+pA', 'B+SF', 'ECSF'],
 };
+/** the β ratio (an entry of `out`) that the delayed branch of mode `mode` is part of */
+const betaOf = (out, mode) => out.find((x) => (x.mode === 'B-' ? DELAYED['B-'] : x.mode === 'B+' || x.mode === 'EC' ? DELAYED['B+'] : []).includes(mode));
 
 /**
  * The share (%) of the β decays of nuclide nuc (its NUBASE entry m) that end on the β daughter itself: the β ratio less
@@ -54,9 +56,14 @@ function rangeOf(op, val) {
 
 /**
  * Whether branch d is surely the largest of `among`: no other can be as large, by the ranges of their ratios. Not so
- * for ²³²Pu, α < 20 % beside EC with no value: the main route then takes α as one example of a path (step flag `unsure`).
+ * for ²³⁰Np, β⁺ < 97 % beside α > 3 %: either could be the larger.
  */
 const surelyLargest = (d, among) => among.every((o) => o === d || o.hi < d.lo || (o.hi === d.lo && (o.lo < o.hi || d.lo < d.hi)));
+/**
+ * The main branch: the one surely the largest, or else the one with the largest known ratio (the main route then takes
+ * it as one example of a path, step flag `unsure`). The first finds ²³²Pu's EC, which has no value but is at least 80 %.
+ */
+const mainOf = (all) => all.find((d) => surelyLargest(d, all)) ?? all.reduce(larger);
 
 // The data are those of ground states, but a few β decays are known to go almost wholly to an isomer of the daughter.
 // ²³⁴Th: its β⁻ decay goes to ²³⁴ᵐPa (1.16 min), which decays on to ²³⁴U; the ground state of ²³⁴Pa (6.70 h) gets only
@@ -94,16 +101,16 @@ export class DecayGraph {
     return this.memo.get(i);
   }
 
-  /** the branch with the largest known ratio (or the first listed one when none is known) */
+  /** the main branch (mainOf): surely the largest, or the one with the largest known ratio, or the first listed one */
   largest(i) {
     const all = this.daughters(i);
-    return all.length ? all.reduce(larger) : null;
+    return all.length ? mainOf(all) : null;
   }
 
-  /** the largest branch that is not fission (null when fission is all there is) */
+  /** the main branch of those that are not fission (null when fission is all there is) */
   largestDecay(i) {
     const decays = this.daughters(i).filter((d) => !d.fission);
-    return decays.length ? decays.reduce(larger) : null;
+    return decays.length ? mainOf(decays) : null;
   }
 
   /** the decay a nucleus most likely follows: its largest branch, or null when that is fission */
@@ -112,7 +119,7 @@ export class DecayGraph {
     return best && !best.fission ? best : null;
   }
 
-  /** whether the largest branch of nuclide i is surely the largest, by the ranges of the ratios (²³²Pu: no) */
+  /** whether the largest branch of nuclide i is surely the largest, by the ranges of the ratios (²³⁰Np: no) */
   largestSure(i) {
     const best = this.largest(i);
     return !best || surelyLargest(best, this.daughters(i));
@@ -138,7 +145,7 @@ export class DecayGraph {
       if (mode === 'IT') continue;
       const cat = modeCategory(mode);
       if (isFission(mode)) {
-        out.push({ mode, op, val, cat, fission: true, raw: m, to: -1, fragments: fissionFragments(nuc) });
+        out.push({ mode, op, val, cat, fission: true, raw: m, to: -1, fragments: fissionFragments(nuc), ...rangeOf(op, val) });
         continue;
       }
       const shift = modeShift(mode);
@@ -159,9 +166,25 @@ export class DecayGraph {
       keep.parts = [...(keep.parts || []), part.raw, ...(part.parts || [])];
       out[same] = keep;
     }
-    // a ratio without a value is at most what the other branches leave
-    for (const d of out) {
-      if (d.val === null) d.hi = Math.max(0, 100 - out.reduce((sum, x) => (x === d ? sum : sum + x.lo), 0));
+    // A ratio without a value is bounded by the others, as the branches share out all the decays (100 %): it is at most
+    // what they leave at least, and at least what they leave at most (²³²Pu: EC with no value beside α < 20 % is at least
+    // 80 %). Where the β ratio could not be taken net of its delayed branches (netBeta), they are parts of it: they
+    // do not count in that share, the β ratio is at least their sum, and a delayed branch without a value is at most
+    // the β ratio. That β ratio is then compared with the others by what it leaves to its own daughter.
+    const netted = new Set(out.flatMap((x) => x.delayed || []));
+    const partsOf = new Map();
+    for (const x of out) {
+      const beta = netted.has(x.raw) ? null : betaOf(out, x.mode);
+      if (beta) partsOf.set(beta, [...(partsOf.get(beta) || []), x]);
+    }
+    const sum = (list, key) => list.reduce((s, x) => s + x[key], 0);
+    const shares = out.filter((x) => ![...partsOf.values()].some((parts) => parts.includes(x)));
+    for (const [beta, parts] of partsOf) beta.lo = Math.max(beta.lo, sum(parts, 'lo'));
+    for (const d of shares) if (d.val === null) d.hi = Math.max(0, 100 - (sum(shares, 'lo') - d.lo));
+    for (const d of shares) if (d.val === null) d.lo = Math.max(d.lo, 100 - (sum(shares, 'hi') - d.hi));
+    for (const [beta, parts] of partsOf) {
+      for (const p of parts) if (p.val === null) p.hi = beta.hi;
+      [beta.lo, beta.hi] = [Math.max(0, beta.lo - sum(parts, 'hi')), Math.max(0, beta.hi - sum(parts, 'lo'))];
     }
     return out;
   }
