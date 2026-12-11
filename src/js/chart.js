@@ -212,8 +212,10 @@ const vertexShader = /* glsl */ `
   attribute float aEmph;
   attribute float aGlow;
   attribute float aIsland;
+  attribute float aPale; // how far the box goes toward the background (hypernuclei drawn pale; 0 elsewhere)
   uniform float uLabelNear;
   uniform float uLabelFar;
+  varying float vPale;
   varying vec3 vColor;
   varying vec3 vNormal;
   varying vec2 vLocal;
@@ -226,6 +228,7 @@ const vertexShader = /* glsl */ `
   void main() {
     vGlow = aGlow;
     vIsland = aIsland;
+    vPale = aPale;
     vec4 wp = modelMatrix * instanceMatrix * vec4(position, 1.0);
     vWorld = wp.xyz;
     vColor = aColor;
@@ -253,6 +256,7 @@ const fragmentShader = /* glsl */ `
   uniform vec3 uSpot; // (N, -Z, radius) around ²⁷⁸Nh, where LABEL_ONLY draws the labels again
   varying float vGlow;
   varying float vIsland;
+  varying float vPale;
   varying vec3 vWorld;
   varying vec3 vColor;
   varying vec3 vNormal;
@@ -306,7 +310,8 @@ const fragmentShader = /* glsl */ `
 
   void main() {
     bool top = normalize(vNormal).y > 0.5;
-    vec3 base = vColor;
+    // a pale box takes part of the background's color, as if seen through it; its label ink follows the paler color
+    vec3 base = mix(vColor, uBg, vPale);
     float glow = vGlow * uGlow;
     if (glow > 0.0) base = mix(base, vec3(0.1, 0.72, 1.0), 0.55 * glow); // Nihonium: lit in light blue
     // island of stability: lit green, more where the shells bind more

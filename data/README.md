@@ -13,7 +13,7 @@
 | `fission-yields.yaml` | ²³⁵U の核分裂収率 | JEFF-3.1.1（OECD/NEA）、[IAEA LiveChart of Nuclides](https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html) から取得 |
 | `fuel-cycle.yaml` | 核燃料サイクルの分類と説明 | このアプリのために作成 |
 | `driplines.yaml` | 通常核のドリップライン | J. Erler et al., *Nature* **486**, 509 (2012) の質量表（[MassExplorer](https://massexplorer.frib.msu.edu/)）から計算 |
-| `hypernuclei.yaml` | ハイパー核 | [Mainz Chart of Hypernuclides](https://hypernuclei.kph.uni-mainz.de/)（2026-08-04 のデータ）。Ξ は E. Friedman & A. Gal, *EPJ Web Conf.* **271**, 03002 (2022)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)） |
+| `hypernuclei.yaml` | ハイパー核 | [Mainz Chart of Hypernuclides](https://hypernuclei.kph.uni-mainz.de/)（2026-12-12 取得、database.xml は 2026-08-04 版）と各核種の原論文（採った値・選び方・出典は `hypernuclei.yaml` に）。¹³ΞB は E. Friedman & A. Gal, *EPJ Web Conf.* **271**, 03002 (2022)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)） |
 | `hyper-driplines.yaml` | ハイパー核のドリップライン | C. Samanta et al., *J. Phys. G* **35**, 065101 (2008)；P. Roy Chowdhury et al., *Rom. Rep. Phys.* **62**, 65 (2010)；E.F. Meoto, *J. Phys. Commun.* **6**, 125004 (2022)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)） |
 | （`scripts/ktuy.py` がビルド時に取得） | 未発見の原子核の質量、安定の島（殻エネルギー） | H. Koura et al., *Prog. Theor. Phys.* **113**, 305 (2005)（KTUY05、JAEA 核データセンターの質量表） |
 | （このプロジェクト） | このプロジェクトの引用方法 | 理化学研究所『RIKENさわれる核図表』(2026) |
@@ -33,7 +33,7 @@ The same table in English, shown by the app in English mode (same rows, in the s
 | `fission-yields.yaml` | Fission yields of ²³⁵U | JEFF-3.1.1 (OECD/NEA), taken from the [IAEA LiveChart of Nuclides](https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html) |
 | `fuel-cycle.yaml` | Groups of the nuclear fuel cycle and their descriptions | Written for this app |
 | `driplines.yaml` | Drip lines of ordinary nuclei | Worked out from the mass table of J. Erler et al., *Nature* **486**, 509 (2012) ([MassExplorer](https://massexplorer.frib.msu.edu/)) |
-| `hypernuclei.yaml` | Hypernuclei | [Mainz Chart of Hypernuclides](https://hypernuclei.kph.uni-mainz.de/) (data of 2026-08-04); Ξ from E. Friedman & A. Gal, *EPJ Web Conf.* **271**, 03002 (2022) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) |
+| `hypernuclei.yaml` | Hypernuclei | [Mainz Chart of Hypernuclides](https://hypernuclei.kph.uni-mainz.de/) (retrieved 2026-12-12, database.xml of 2026-08-04) and the original paper of each species (the value taken, how it was chosen and its source are in `hypernuclei.yaml`); ¹³ΞB from E. Friedman & A. Gal, *EPJ Web Conf.* **271**, 03002 (2022) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) |
 | `hyper-driplines.yaml` | Drip lines of hypernuclei | C. Samanta et al., *J. Phys. G* **35**, 065101 (2008); P. Roy Chowdhury et al., *Rom. Rep. Phys.* **62**, 65 (2010); E.F. Meoto, *J. Phys. Commun.* **6**, 125004 (2022) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) |
 | (fetched by `scripts/ktuy.py` at build time) | Masses of undiscovered nuclei, the island of stability (shell energies) | H. Koura et al., *Prog. Theor. Phys.* **113**, 305 (2005) (KTUY05, mass table of the JAEA Nuclear Data Center) |
 | (this project) | How to cite this project | RIKEN, *RIKEN Touchable Nuclide Chart* (2026) |

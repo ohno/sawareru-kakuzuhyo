@@ -71,8 +71,12 @@ export const FUEL_MEMBERS = Object.fromEntries(Object.entries(fuel.members)
 export const FUEL_NOTES = tr(fuel.notes, fuel.notes_en);
 /** drip lines of ordinary nuclei: [Z, proton, neutron, protonMin, protonMax, neutronMin, neutronMax] (N) */
 export const DRIP_LINES = drip.lines;
-/** observed hypernuclei: [kind, A, nameZ, coreZ, coreN, B, year, experiment, reference, doi] */
-export const HYPERNUCLEI = hyper.hypernuclei;
+/** observed hypernuclei, candidates included, in the order Λ, Σ, ΛΛ, Ξ: one entry each (the keys are explained in
+ * data/hypernuclei.yaml), with its short caveat in the language of the page */
+export const HYPERNUCLEI = hyper.hypernuclei.map((h) => ({ ...h, note: h.note ? tr(h.note, h.note_en) : null }));
+/** the papers (and the Mainz chart) the values rest on: key -> { cite, doi or url } */
+export const HYPER_REFS = Object.fromEntries(Object.entries(hyper.references)
+  .map(([key, r]) => [key, { ...r, cite: r.cite_en ? tr(r.cite, r.cite_en) : r.cite }]));
 export const HYPER_SOURCE = tr(hyper.source, hyper.source_en);
 /** theoretical hypernuclear drip lines, one entry per paper (their line styles are in hyper.js) */
 export const HYPER_DRIP_SOURCES = hyperDrip.sources.map((s) => ({ ...s, label: tr(s.label, s.label_en) }));

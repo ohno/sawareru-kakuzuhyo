@@ -1,14 +1,14 @@
 // The HTML the page writes at run time: the detail panel of a nuclide or hypernucleus (with the 2D decay-chain
 // diagram), the hover tooltip, and the parts of the left panel that come from the data — check boxes with their
 // colors, the legends, the numbers at the top, the list of sources.
-import { ELEMENTS, ELEMENT_DESCRIPTION, ELEMENT_ISOTOPES, ELEMENT_DISCOVERY, ABUNDANCE, FY_SOURCE, HYPER_SOURCE } from './data.js';
+import { ELEMENTS, ELEMENT_DESCRIPTION, ELEMENT_ISOTOPES, ELEMENT_DISCOVERY, ABUNDANCE, FY_SOURCE, HYPER_SOURCE, HYPERNUCLEI, HYPER_REFS } from './data.js';
 import {
   CATEGORIES, METRICS, LEGO_PALETTE, HL_CSS, HL_STABLE, HL_RANGE, VIRIDIS_CSS, isMagic, primaryCategory, modeCategory, modeLabel,
   modeDesc, categoryHex, arcColor, legoHex, hexToRgb, inkFor, nucHtml, nucText, isoHtml, fmtHalfLife, fmtSeconds, fmtJpi, fmtKeV, fmtBranch,
   fmtShare, isFission, sup, feDeficit,
 } from './nuclear.js';
 import { FUEL_GROUPS } from './fuel.js';
-import { HYPER_KINDS, HYPER_LAYERS, HYPER_DRIP_SOURCES, EXPERIMENTS, hyperHtml } from './hyper.js';
+import { HYPER_KINDS, HYPER_LAYERS, HYPER_DRIP_SOURCES, EXPERIMENTS, HYPER_HOW, HYPER_PALE, PALE_LEGEND, hyperHtml } from './hyper.js';
 import { recall, remember } from './storage.js';
 import { tr, EN } from './i18n.js';
 
@@ -39,8 +39,9 @@ const block = (key, title, body, { hint = '', count = '' } = {}) => `
   </details>`;
 
 // three key figures right under the name: what one looks for first
-const factsHtml = (cells) => `<div class="facts">${cells.map(([k, v, title]) =>
-  `<div${title ? ` title="${esc(title)}"` : ''}><span>${k}</span><b>${v}</b></div>`).join('')}</div>`;
+/** the key figures at the top of the detail panel: cells [name, value (HTML), tooltip, class ('wide': the whole row)] */
+const factsHtml = (cells) => `<div class="facts">${cells.map(([k, v, title, cls]) =>
+  `<div${cls ? ` class="${cls}"` : ''}${title ? ` title="${esc(title)}"` : ''}><span>${k}</span><b>${v}</b></div>`).join('')}</div>`;
 
 // ---------- nuclides ----------
 // the name as a heading: ウラン238 / Uranium-238, 中性子 / Neutron
@@ -412,11 +413,24 @@ function chainSvg(idx, graph, theme, minBranch, route) {
 }
 
 // ---------- hypernuclei ----------
-const fmtB = (b) => (b === null || b === undefined ? '—' : `${(+b).toFixed(2)} MeV`);
+const NO_VALUE = tr('採用値なし', 'No adopted value'); // never a zero: the species is observed, a value is not adopted
+const decimals = (x) => (String(x).split('.')[1] || '').length;
+/** the adopted binding energy with its uncertainty (the total one), all to the finest decimal the data writes:
+ * "5.55 ± 0.15 MeV", "0.174 +0.110 / −0.034 MeV"; "採用値なし" where there is none */
+function bindText(h) {
+  if (h.b === null || h.b === undefined) return NO_VALUE;
+  const [up, down] = Array.isArray(h.db) ? h.db : [h.db, h.db];
+  const d = Math.max(decimals(h.b), decimals(up), decimals(down));
+  const f = (x) => (+x).toFixed(d);
+  return up === down ? `${f(h.b)} ± ${f(up)} MeV` : `${f(h.b)} +${f(up)} / −${f(down)} MeV`;
+}
+/** one entry of the references of data/hypernuclei.yaml, linked to its DOI or page */
+const hyperRefHtml = (r) => (r.doi ? paperHtml(r.cite, r.doi)
+  : r.url ? `<a href="${encodeURI(r.url)}" target="_blank" rel="noopener">${esc(r.cite)}</a>` : esc(r.cite));
 
 export function hyperTooltipHtml(h) {
   const k = HYPER_KINDS[h.kind];
-  return `<b>${hyperHtml(h)}</b> <span>${k.name}</span>${h.b !== null && h.b !== undefined ? `<span class="tt-sep">·</span>${k.bind} = ${fmtB(h.b)}` : ''}`;
+  return `<b>${hyperHtml(h)}</b> <span>${k.name}</span><span class="tt-sep">·</span>${h.b === null ? NO_VALUE : `${k.bind} = ${bindText(h)}`}`;
 }
 
 export function hyperDetailHtml(h, graph) {
@@ -426,8 +440,12 @@ export function hyperDetailHtml(h, graph) {
   const hyperons = h.kind === 'LL' ? 'Λ × 2' : h.kind === 'X' ? 'Ξ⁻ × 1' : `${k.sym} × 1`;
   const [site, method] = EXPERIMENTS[h.exp] || [h.exp || '—', '—'];
   const year = h.year ? tr(`${h.year} 年`, `${h.year}`) : '—';
+  // the papers the value rests on, or, with no value, the observation
+  const sources = h.src.map((key) => hyperRefHtml(HYPER_REFS[key])).join(tr('、', '; '));
+  const sourceLabel = h.b === null ? tr('観測の出典', 'Observed in') : tr('値の出典', 'Source of the value');
   const props = propsHtml([
-    [k.bind, fmtB(h.b), k.bindTitle],
+    [k.bind, bindText(h), k.bindTitle],
+    [tr('値の選び方', 'How it was chosen'), h.how ? esc(HYPER_HOW[h.how]) : '—'],
     [tr('核子のコア', 'Core nucleus'), core >= 0 ? `<button class="to" data-idx="${core}">${nucHtml(graph.nuclides[core])}</button>` : `Z = ${h.coreZ}, N = ${h.coreN}`],
     [tr('ハイペロン', 'Hyperons'), hyperons],
     [tr('s クォーク数', 'Number of s quarks'), String(k.s)],
@@ -447,10 +465,14 @@ export function hyperDetailHtml(h, graph) {
       <div class="nuc-zna">Z = ${h.coreZ}　N = ${h.coreN}　A = ${h.a}</div>
     </div>
   </div>
-  ${factsHtml([[k.bind, fmtB(h.b), k.bindTitle], [tr('s クォーク', 's quarks'), tr(`${k.s} 個`, `${k.s}`)], [tr('報告年', 'Year reported'), year]])}
-  <div class="badges"><span class="badge on-color" style="--c:${k.color}">${k.name}</span></div>
+  ${factsHtml([[k.bind, bindText(h), k.bindTitle, 'wide'], [tr('ハイペロン', 'Hyperons'), hyperons],
+    [tr('s クォーク', 's quarks'), tr(`${k.s} 個`, `${k.s}`)], [tr('報告年', 'Year reported'), year]])}
+  <div class="badges"><span class="badge on-color" style="--c:${k.color}">${k.name}</span>${
+    h.pale ? `<span class="badge plain" title="${esc(PALE_LEGEND)}">${esc(HYPER_PALE[h.pale])}</span>` : ''}</div>
+  ${h.note ? `<p class="hyper-note">${esc(h.note)}</p>` : ''}
   <p class="elem-desc">${esc(k.desc)}</p>
-  ${block('props', tr('情報', 'Details'), `${props}${h.ref ? `<p class="muted small rk-ref">${tr('文献', 'Reference')}: ${paperHtml(h.ref, h.doi)}</p>` : ''}`)}
+  ${block('props', tr('情報', 'Details'), `${props}<p class="muted small rk-ref">${sourceLabel}: ${sources}${
+    h.ref ? `<br>${tr('最初の報告', 'First report')}: ${paperHtml(h.ref, h.doi)}` : ''}</p>`)}
   <p class="foot">${tr('ハイパー核のデータ', 'Hypernucleus data')}: ${esc(HYPER_SOURCE)}</p>`;
 }
 
@@ -504,9 +526,11 @@ export const legoChecksHtml = () => LEGO_PALETTE.map((c) => checkHtml(`data-lego
   swatch: `--sw:${c.color}${c.dark ? `;--sw-dark:${c.dark}` : ''}`, cls: ' lego-sw', title: c.title,
 })).join('');
 
-/** ordinary nuclei and the four kinds of hypernuclei (data-kind) */
+/** ordinary nuclei and the four kinds of hypernuclei (data-kind), then what a pale box means and how many are listed */
 export const kindChecksHtml = () => checkHtml('data-kind="N"', tr('通常核', 'Ordinary nuclei'))
-  + Object.entries(HYPER_KINDS).map(([key, k]) => checkHtml(`data-kind="${key}"`, tr(`${k.sym}ハイパー核`, `${k.sym} hypernuclei`), { swatch: `--sw:${k.color}` })).join('');
+  + Object.entries(HYPER_KINDS).map(([key, k]) => checkHtml(`data-kind="${key}"`, tr(`${k.sym}ハイパー核`, `${k.sym} hypernuclei`), { swatch: `--sw:${k.color}` })).join('')
+  + `<p class="caption pale-legend"><i class="kind-sw pale-sw" style="--sw:${HYPER_KINDS.L.color}"></i>${esc(PALE_LEGEND)}</p>
+    <p class="caption">${tr(`掲載しているハイパー核は ${HYPERNUCLEI.length} 種（候補を含む）です。`, `${HYPERNUCLEI.length} hypernuclei are listed (candidates included).`)}</p>`;
 
 /** the planes of the hypernucleus mode (data-layer) */
 export const layerChecksHtml = () => HYPER_LAYERS.map((l) => checkHtml(`data-layer="${l.s}"`, tr(`s = ${l.s}（${l.name}）`, `s = ${l.s} (${l.name})`), { swatch: `--sw:${l.color}` })).join('');

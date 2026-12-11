@@ -1,6 +1,7 @@
 // Hypernucleus mode: ordinary nuclei stay on the floor (strangeness layer S = 0, drawn as cubes), Λ/Σ hypernuclei
 // sit on a layer above (one s quark) and ΛΛ/Ξ hypernuclei on a second one (two s quarks). Each layer is a
 // translucent plane; a vertical axis counts the s quarks. A hypernucleus is placed over its nucleon core (Z, N).
+// Candidates, and species whose value shown is open to interpretation, are drawn pale (data/hypernuclei.yaml).
 import * as THREE from 'three';
 import { ELEMENTS, HYPERNUCLEI, HYPER_DRIP_SOURCES as DRIP_DATA } from './data.js';
 import { hexToRgb } from './nuclear.js';
@@ -39,7 +40,7 @@ export const HYPER_KINDS = {
       'A hypernucleus with two Λ particles. It is a clue to the force between two Λs (the ΛΛ interaction), and such nuclei have been found in nuclear emulsion experiments.'),
   },
   X: {
-    s: 2, sym: 'Ξ', name: tr('Ξハイパー核', 'Ξ hypernucleus'), en: 'Ξ hypernucleus', color: '#8f45e6', bind: 'B<sub>Ξ</sub>', bindTitle: tr('Ξ⁻ の結合エネルギー', 'Binding energy of the Ξ⁻'),
+    s: 2, sym: 'Ξ', name: tr('Ξハイパー核', 'Ξ hypernucleus'), en: 'Ξ hypernucleus', color: '#8f45e6', bind: 'B<sub>Ξ⁻</sub>', bindTitle: tr('Ξ⁻ の結合エネルギー', 'Binding energy of the Ξ⁻'),
     desc: tr('ストレンジクォークを2個含むΞ⁻粒子（dss）が原子核に束縛された系。原子核乾板実験で、Ξ⁻と¹⁴Nなどの束縛状態が見つかっています。',
       'A system in which a Ξ⁻ particle (dss), with two strange quarks, is bound to a nucleus. Nuclear emulsion experiments have found bound states of a Ξ⁻ with ¹⁴N and other nuclei.'),
   },
@@ -62,7 +63,31 @@ export const EXPERIMENTS = {
   'KEK E373 (KISO)': [tr('KEK（E373 実験、KISO 事象）', 'KEK (E373 experiment, KISO event)'), STOPPED_XI],
   'KEK E176': [tr('KEK（E176 実験）', 'KEK (E176 experiment)'), STOPPED_XI],
   'KEK E176 (#10-09-06, #13-11-14)': [tr('KEK（E176 実験）', 'KEK (E176 experiment)'), STOPPED_XI],
+  'GSI HypHI': [tr('ドイツ GSI（HypHI 実験）', 'GSI, Germany (HypHI experiment)'), tr('⁶Li の原子核ビーム（2A GeV）を炭素の標的に当てる', 'A ⁶Li beam at 2A GeV on a carbon target')],
+  'FINUDA (DAΦNE)': [tr('イタリア フラスカティ（DAΦNE、FINUDA 実験）', 'Frascati, Italy (DAΦNE, FINUDA experiment)'), tr('止めた K⁻ 中間子による (K⁻, π⁺) 反応', '(K⁻, π⁺) reaction of stopped K⁻ mesons')],
+  'KEK E521 (π⁻,K⁺)': [tr('KEK（E521 実験）', 'KEK (E521 experiment)'), tr('(π⁻, K⁺) 二重荷電交換反応', '(π⁻, K⁺) double charge-exchange reaction')],
+  'BNL AGS (K⁻,π⁻)': [tr('米国 ブルックヘブン国立研究所（AGS）', 'Brookhaven National Laboratory (AGS), USA'), tr('(K⁻, π⁻) 反応', '(K⁻, π⁻) reaction')],
+  'JLab Hall C HKS (e,e′K⁺)': [tr('米国 ジェファーソン研究所（JLab）Hall C（HKS、E01-011 実験）', 'Jefferson Lab (JLab) Hall C, USA (HKS, E01-011 experiment)'), tr('(e, e′K⁺) 反応（電子線）', '(e, e′K⁺) reaction (electron beam)')],
+  'JLab E05-115 (e,e′K⁺)': [tr('米国 ジェファーソン研究所（JLab、E05-115 実験）', 'Jefferson Lab (JLab, E05-115 experiment), USA'), tr('(e, e′K⁺) 反応（電子線）', '(e, e′K⁺) reaction (electron beam)')],
+  'J-PARC K1.8 (K⁻,K⁺)': [tr('J-PARC ハドロン実験施設（K1.8 ビームライン）', 'J-PARC Hadron Experimental Facility (K1.8 beam line)'), tr('(K⁻, K⁺) 反応', '(K⁻, K⁺) reaction')],
 };
+
+/** how the value shown was chosen (the `how` of data/hypernuclei.yaml) */
+export const HYPER_HOW = {
+  mean: tr('Mainz Chart of Hypernuclides の平均', 'The mean of the Mainz Chart of Hypernuclides'),
+  one: tr('Mainz の測定（有効なものは 1 つ）', 'The one valid measurement in the Mainz chart'),
+  max: tr('Mainz の Weight が最も大きい測定', 'The measurement of largest weight in the Mainz chart'),
+  unique: tr('一意に同定された事象を優先', 'The uniquely identified event, put first'),
+  paper: tr('Mainz にない論文の値', 'A paper not in the Mainz chart'),
+};
+/** why a hypernucleus is drawn pale (the `pale` of data/hypernuclei.yaml), and the legend of the pale boxes */
+export const HYPER_PALE = {
+  id: tr('同定が確かめられていない候補', 'A candidate, not firmly identified'),
+  value: tr('表示している値に別の解釈もある', 'The value shown is open to other interpretations'),
+};
+export const PALE_LEGEND = tr('薄い表示：核種の同定、または表示値の解釈に不確かさが残っています。',
+  'Pale: the identification of the species, or the reading of the value shown, is still uncertain.');
+export const PALE_FADE = 0.55; // how far a pale box goes toward the background: it looks like one of opacity 0.45
 
 /** the strangeness layers (s: number of s quarks): what lies on each, the tag on its plane, and its colors */
 export const HYPER_LAYERS = [
@@ -103,8 +128,10 @@ export const hyperHtml = (h) => `<span class="nuc"><sup>${h.a}</sup><sub>${HYPER
 export class HyperLayers {
   constructor(scene, chart) {
     this.chart = chart;
-    this.list = HYPERNUCLEI.map(([kind, a, nameZ, coreZ, coreN, b, year, exp, ref, doi]) => ({
-      kind, a, nameZ, coreZ, coreN, b, year, exp, ref, doi,
+    this.list = HYPERNUCLEI.map((h) => ({
+      kind: h.kind, a: h.A, nameZ: h.nameZ, coreZ: h.core[0], coreN: h.core[1], b: h.B, db: h.dB, how: h.how,
+      pale: h.pale || null, note: h.note, src: h.src, event: h.event || null,
+      year: h.year, exp: h.experiment, ref: h.reference, doi: h.doi,
     }));
     this.group = new THREE.Group();
     this.group.visible = false;
@@ -118,15 +145,20 @@ export class HyperLayers {
     this.colors = new Float32Array(n * 3);
     this.emph = new Float32Array(n);
     const labels = new Float32Array(n * 2);
+    // candidates and values open to interpretation: the box goes part of the way to the background (the shader's
+    // aPale), still in its color, with readable labels and as easy to pick as the others
+    const pale = new Float32Array(n);
     this.list.forEach((h, k) => {
       this.colors.set(hexToRgb(HYPER_KINDS[h.kind].color), k * 3);
       labels[2 * k] = h.nameZ;
       labels[2 * k + 1] = MASS_OFFSET + h.a;
+      if (h.pale) pale[k] = PALE_FADE;
     });
     this.positions = this.list.map(() => new THREE.Vector3());
     geo.setAttribute('aColor', new THREE.InstancedBufferAttribute(this.colors, 3));
     geo.setAttribute('aLabel', new THREE.InstancedBufferAttribute(labels, 2));
     geo.setAttribute('aEmph', new THREE.InstancedBufferAttribute(this.emph, 1));
+    geo.setAttribute('aPale', new THREE.InstancedBufferAttribute(pale, 1));
     this.mesh = new THREE.InstancedMesh(geo, chart.mesh.material, Math.max(1, n));
     this.mesh.count = n;
     this.mesh.frustumCulled = false;

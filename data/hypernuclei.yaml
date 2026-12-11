@@ -1,47 +1,232 @@
-# Observed hypernuclei. kind: L (Λ), S (Σ), LL (ΛΛ), X (Ξ⁻); nameZ: Z of the name; coreZ, coreN: the nucleon core.
-# B: hyperon binding energy (MeV, null if unknown); for L, S, LL the world average of the Mainz chart (data of
-# 2026-08-04), for X the 1p Ξ⁻ state of Friedman & Gal. year, experiment, reference: the earliest publication.
-source: Mainz Chart of Hypernuclides（2026年8月版）、Friedman & Gal, arXiv:2212.12283（Ξ）
-source_en: Mainz Chart of Hypernuclides (August 2026); Friedman & Gal, arXiv:2212.12283 (Ξ)
+# Observed hypernuclei, candidates included, in the order Λ → Σ → ΛΛ → Ξ (kind L, S, LL, X), one entry per species.
+# One value per species, chosen by the rules of the coauthors' guide (2026-12-03): the Mainz mean where several
+# spectrometer measurements exist; for emulsion events a uniquely identified event first, then, among events identified
+# as well, the largest Mainz weight; else the only valid measurement, or a paper that Mainz does not have. The values
+# were checked against the Mainz Chart of Hypernuclides retrieved on 2026-12-12 (database.xml of 2026-08-04, the
+# evaluation in js/main.js of 2026-09-08, as the chart shows them), the DOIs against Crossref (one against J-STAGE).
+#   A, nameZ        mass number, and the Z of the name: the total charge (coreZ − 1 for a Ξ⁻; for ⁴ΣHe, Mainz's
+#                   Σ⁺ + ³H, coreZ + 1, which is the channel of reference, not the one make-up of the state)
+#   core            [Z, N] of the nucleon core: where the species sits on the chart
+#   B, dB           binding energy of the hyperons in MeV: B_Λ, B_Σ, B_ΛΛ (not ΔB_ΛΛ) or B_Ξ⁻; dB the total uncertainty
+#                   (stat. and syst. in quadrature, or the Mainz uncertainty of a mean), [+, −] when asymmetric; null: no
+#                   adopted value (never zero)
+#   how             mean: the Mainz mean; one: the only valid Mainz measurement; max: the largest Mainz weight among
+#                   measurements identified as well; unique: a uniquely identified event put first; paper: a paper that
+#                   Mainz does not have; null: no adopted value
+#   weight          Mainz weight of the adopted measurement in %, as Mainz shows it (not a probability); null for a mean
+#   state           the state the value or the observation belongs to
+#   pale            drawn pale: id, the species itself is a candidate; value, the species is supported but the value
+#                   shown has more than one interpretation; absent: drawn as usual
+#   note, note_en   the short caveat of the detail panel (only where needed)
+#   event           emulsion events: interpretations of one event share it, and they are not separate discoveries
+#   why             why this value (a record for checking; not shown)
+#   src             keys of `references` the adopted value or the observation rests on
+#   year, experiment, reference, doi   the earliest publication of the species (the year is not always that of the
+#                   first observation)
+retrieved: '2026-12-12'
+source: 'Mainz Chart of Hypernuclides（2026年12月12日取得）と各核種の原論文'
+source_en: 'Mainz Chart of Hypernuclides (retrieved 12 December 2026) and the original papers'
+references:
+  mainz: {cite: 'Mainz Chart of Hypernuclides の平均（2026年12月12日取得）', cite_en: 'Mainz Chart of Hypernuclides, mean (retrieved 12 December 2026)', url: 'https://hypernuclei.kph.uni-mainz.de/'}
+  rappold2013: {cite: 'C. Rappold et al., Phys. Rev. C 88, 041001(R) (2013)', doi: '10.1103/PhysRevC.88.041001'}
+  juric1973: {cite: 'M. Jurič et al., Nucl. Phys. B 52, 1 (1973)', doi: '10.1016/0550-3213(73)90084-9'}
+  agnello2012: {cite: 'M. Agnello et al., Nucl. Phys. A 881, 269 (2012)', doi: '10.1016/j.nuclphysa.2012.02.015'}
+  pniewski1985: {cite: 'J. Pniewski et al., Nucl. Phys. A 443, 685 (1985)', doi: '10.1016/0375-9474(85)90218-0'}
+  bertini1981: {cite: 'R. Bertini et al., Nucl. Phys. A 368, 365 (1981)', doi: '10.1016/0375-9474(81)90761-2'}
+  gogami2016a: {cite: 'T. Gogami et al., Phys. Rev. C 94, 021302 (2016)', doi: '10.1103/PhysRevC.94.021302'}
+  saha2005: {cite: 'P. K. Saha et al., Phys. Rev. Lett. 94, 052502 (2005)', doi: '10.1103/PhysRevLett.94.052502'}
+  gogami2016b: {cite: 'T. Gogami et al., Phys. Rev. C 93, 034314 (2016)', doi: '10.1103/PhysRevC.93.034314'}
+  schneps1957: {cite: 'J. Schneps et al., Phys. Rev. 106, 1062 (1957)', doi: '10.1103/PhysRev.106.1062'}
+  agnello2009: {cite: 'M. Agnello et al., Phys. Lett. B 681, 139 (2009)', doi: '10.1016/j.physletb.2009.09.061'}
+  botta2017: {cite: 'E. Botta et al., Nucl. Phys. A 960, 165 (2017)', doi: '10.1016/j.nuclphysa.2017.02.005'}
+  cantwell1974: {cite: 'T. Cantwell et al., Nucl. Phys. A 236, 445 (1974)', doi: '10.1016/0375-9474(74)90266-8'}
+  may1981: {cite: 'M. May et al., Phys. Rev. Lett. 47, 1106 (1981)', doi: '10.1103/PhysRevLett.47.1106'}
+  cusanno2009: {cite: 'F. Cusanno et al., Phys. Rev. Lett. 103, 202501 (2009)', doi: '10.1103/PhysRevLett.103.202501'}
+  yang2018: {cite: 'S. B. Yang et al., Phys. Rev. Lett. 120, 132505 (2018)', doi: '10.1103/PhysRevLett.120.132505'}
+  park2000: {cite: 'H. Park et al., Phys. Rev. C 61, 054004 (2000)', doi: '10.1103/PhysRevC.61.054004'}
+  seva2011: {cite: 'T. Ševa (E01-011), Fizika B 20, 35 (2011)', url: 'https://fizika.phy.hr/fizika_b/bv11/b20p035.htm'}
+  bertini1979: {cite: 'R. Bertini et al., Phys. Lett. B 83, 306 (1979)', doi: '10.1016/0370-2693(79)91113-4'}
+  pile1991: {cite: 'P. H. Pile et al., Phys. Rev. Lett. 66, 2585 (1991)', doi: '10.1103/PhysRevLett.66.2585'}
+  gogami2014: {cite: 'T. Gogami, PhD thesis, Tohoku University (2014)', doi: '10.2172/1351527'}
+  hasegawa1996: {cite: 'T. Hasegawa et al., Phys. Rev. C 53, 1210 (1996)', doi: '10.1103/PhysRevC.53.1210'}
+  outa1994: {cite: 'H. Outa et al., Prog. Theor. Phys. Suppl. 117, 177 (1994)', doi: '10.1143/ptp.117.177'}
+  nagae1998: {cite: 'T. Nagae et al., Phys. Rev. Lett. 80, 1605 (1998)', doi: '10.1103/PhysRevLett.80.1605'}
+  ahn2013: {cite: 'J. K. Ahn et al., Phys. Rev. C 88, 014003 (2013)', doi: '10.1103/PhysRevC.88.014003'}
+  nyaw2020: {cite: 'Aung Nay Lin Nyaw et al., Bull. Soc. Photogr. Imag. Japan 30, 22 (2020)', doi: '10.11454/ephotogrst.30.2_22'}
+  davis2005: {cite: 'D. H. Davis, Nucl. Phys. A 754, 3 (2005)', doi: '10.1016/j.nuclphysa.2005.01.002'}
+  ekawa2019: {cite: 'H. Ekawa et al., Prog. Theor. Exp. Phys. 2019, 021D02', doi: '10.1093/ptep/pty149'}
+  he2025: {cite: 'Y. He et al., Nat. Commun. 16, 11084 (2025)', doi: '10.1038/s41467-025-66517-x'}
+  ichikawa2024: {cite: 'Y. Ichikawa et al., Prog. Theor. Exp. Phys. 2024, 091D01', doi: '10.1093/ptep/ptae133'}
+  friedman2022: {cite: 'E. Friedman, A. Gal, EPJ Web Conf. 271, 03002 (2022)', doi: '10.1051/epjconf/202227103002'}
+  aoki2009: {cite: 'S. Aoki et al., Nucl. Phys. A 828, 191 (2009)', doi: '10.1016/j.nuclphysa.2009.07.005'}
+  hayakawa2021: {cite: 'S. H. Hayakawa et al., Phys. Rev. Lett. 126, 062501 (2021)', doi: '10.1103/PhysRevLett.126.062501'}
+  friedman2023: {cite: 'E. Friedman, A. Gal, Phys. Lett. B 837, 137640 (2023)', doi: '10.1016/j.physletb.2022.137640'}
+
 hypernuclei:
-  columns: [kind, A, nameZ, coreZ, coreN, B, year, experiment, reference, doi]
-  rows:
-    - ['L', 3, 1, 1, 1, 0.17, 1957, 'Berkeley Bevatron emulsion', 'Schneps et al., Phys. Rev. 106, 1062 (1957)', '10.1103/PhysRev.106.1062']
-    - ['L', 4, 1, 1, 2, 2.11, 1957, 'Berkeley Bevatron emulsion', 'Schneps et al., Phys. Rev. 106, 1062 (1957)', '10.1103/PhysRev.106.1062']
-    - ['L', 4, 2, 2, 1, 2.34, 1957, 'Berkeley Bevatron emulsion', 'Schneps et al., Phys. Rev. 106, 1062 (1957)', '10.1103/PhysRev.106.1062']
-    - ['L', 5, 2, 2, 2, 3.10, 1957, 'Berkeley Bevatron emulsion', 'Schneps et al., Phys. Rev. 106, 1062 (1957)', '10.1103/PhysRev.106.1062']
-    - ['L', 6, 2, 2, 3, 4.18, 1967, 'emulsion', 'Gajewski et al., Nucl. Phys. B 1, 105 (1967)', '10.1016/0550-3213(67)90095-8']
-    - ['L', 6, 3, 3, 2, 4.59, 1957, 'Berkeley Bevatron emulsion', 'Schneps et al., Phys. Rev. 106, 1062 (1957)', '10.1103/PhysRev.106.1062']
-    - ['L', 7, 2, 2, 4, 5.06, 1961, 'emulsion', 'Prakash et al., Nuovo Cim. 21, 235 (1961)', '10.1007/BF02832551']
-    - ['L', 7, 3, 3, 3, 5.62, 1957, 'Berkeley Bevatron emulsion', 'Schneps et al., Phys. Rev. 106, 1062 (1957)', '10.1103/PhysRev.106.1062']
-    - ['L', 7, 4, 4, 2, 5.16, 1967, 'emulsion', 'Gajewski et al., Nucl. Phys. B 1, 105 (1967)', '10.1016/0550-3213(67)90095-8']
-    - ['L', 8, 2, 2, 5, 7.16, 1973, 'emulsion', 'Jurič et al., Nucl. Phys. B 52, 1 (1973)', '10.1016/0550-3213(73)90084-9']
-    - ['L', 8, 3, 3, 4, 6.78, 1957, 'Berkeley Bevatron emulsion', 'Schneps et al., Phys. Rev. 106, 1062 (1957)', '10.1103/PhysRev.106.1062']
-    - ['L', 8, 4, 4, 3, 6.81, 1957, 'Berkeley Bevatron emulsion', 'Schneps et al., Phys. Rev. 106, 1062 (1957)', '10.1103/PhysRev.106.1062']
-    - ['L', 9, 3, 3, 5, 8.37, 1962, 'emulsion', 'Crayton et al., Rev. Mod. Phys. 34, 186 (1962)', '10.1103/RevModPhys.34.186']
-    - ['L', 9, 4, 4, 4, 6.61, 1957, 'Berkeley Bevatron emulsion', 'Schneps et al., Phys. Rev. 106, 1062 (1957)', '10.1103/PhysRev.106.1062']
-    - ['L', 9, 5, 5, 3, 8.29, 1973, 'emulsion', 'Jurič et al., Nucl. Phys. B 52, 1 (1973)', '10.1016/0550-3213(73)90084-9']
-    - ['L', 10, 4, 4, 5, 8.79, 1973, 'emulsion', 'Jurič et al., Nucl. Phys. B 52, 1 (1973)', '10.1016/0550-3213(73)90084-9']
-    - ['L', 10, 5, 5, 4, 8.48, 1973, 'emulsion', 'Jurič et al., Nucl. Phys. B 52, 1 (1973)', '10.1016/0550-3213(73)90084-9']
-    - ['L', 11, 5, 5, 5, 10.25, 1960, 'Berkeley Bevatron emulsion', 'Georgé et al., Nucl. Phys. 21, 599 (1960)', '10.1016/0029-5582(60)90081-X']
-    - ['L', 12, 5, 5, 6, 11.43, 1962, 'emulsion', 'Crayton et al., Rev. Mod. Phys. 34, 186 (1962)', '10.1103/RevModPhys.34.186']
-    - ['L', 12, 6, 6, 5, 11.34, 1973, 'CERN (K⁻,π⁻)', 'Faessler et al., Phys. Lett. B 46, 468 (1973)', '10.1016/0370-2693(73)90168-8']
-    - ['L', 13, 6, 6, 6, 11.88, 1962, 'emulsion', 'Crayton et al., Rev. Mod. Phys. 34, 186 (1962)', '10.1103/RevModPhys.34.186']
-    - ['L', 14, 6, 6, 7, 12.17, 1974, 'emulsion', 'Cantwell et al., Nucl. Phys. A 236, 445 (1974)', '10.1016/0375-9474(74)90266-8']
-    - ['L', 15, 7, 7, 7, 13.59, 1973, 'emulsion', 'Jurič et al., Nucl. Phys. B 52, 1 (1973)', '10.1016/0550-3213(73)90084-9']
-    - ['L', 16, 7, 7, 8, 13.76, 2009, 'JLab Hall A (e,e′K⁺)', 'Cusanno et al., Phys. Rev. Lett. 103, 202501 (2009)', '10.1103/PhysRevLett.103.202501']
-    - ['L', 16, 8, 8, 7, 13.00, 1975, 'CERN (K⁻,π⁻)', 'Brückner et al., Phys. Lett. B 55, 107 (1975)', '10.1016/0370-2693(75)90198-7']
-    - ['L', 28, 14, 14, 13, 16.41, 1991, 'BNL AGS (π⁺,K⁺)', 'Pile et al., Phys. Rev. Lett. 66, 2585 (1991)', '10.1103/PhysRevLett.66.2585']
-    - ['L', 32, 16, 16, 15, 17.50, 1976, 'CERN (K⁻,π⁻)', 'Brückner et al., Phys. Lett. B 62, 481 (1976)', '10.1016/0370-2693(76)90689-4']
-    - ['L', 40, 20, 20, 19, 18.70, 1976, 'CERN (K⁻,π⁻)', 'Brückner et al., Phys. Lett. B 62, 481 (1976)', '10.1016/0370-2693(76)90689-4']
-    - ['L', 51, 23, 23, 27, 19.97, 1991, 'BNL AGS (π⁺,K⁺)', 'Pile et al., Phys. Rev. Lett. 66, 2585 (1991)', '10.1103/PhysRevLett.66.2585']
-    - ['L', 89, 39, 39, 49, 22.87, 1991, 'BNL AGS (π⁺,K⁺)', 'Pile et al., Phys. Rev. Lett. 66, 2585 (1991)', '10.1103/PhysRevLett.66.2585']
-    - ['L', 139, 57, 57, 81, 23.80, 1996, 'KEK 12-GeV PS (π⁺,K⁺)', 'Hasegawa et al., Phys. Rev. C 53, 1210 (1996)', '10.1103/PhysRevC.53.1210']
-    - ['L', 208, 82, 82, 125, 26.50, 1996, 'KEK 12-GeV PS (π⁺,K⁺)', 'Hasegawa et al., Phys. Rev. C 53, 1210 (1996)', '10.1103/PhysRevC.53.1210']
-    - ['S', 4, 2, 1, 2, 3.30, 1989, 'KEK (K⁻,π⁻)', 'Hayano et al., Phys. Lett. B 231, 355 (1989)', '10.1016/0370-2693(89)90675-8']
-    - ['LL', 6, 2, 2, 2, 6.91, 2001, 'KEK E373 (NAGARA)', 'Takahashi et al., Phys. Rev. Lett. 87, 212502 (2001)', '10.1103/PhysRevLett.87.212502']
-    - ['LL', 10, 4, 4, 4, 14.70, 1963, 'emulsion (Danysz event)', 'Danysz et al., Nucl. Phys. 49, 121 (1963)', '10.1016/0029-5582(63)90080-4']
-    - ['LL', 11, 4, 4, 5, 19.07, 2013, 'KEK E373 (HIDA)', 'Ahn et al., Phys. Rev. C 88, 014003 (2013)', '10.1103/PhysRevC.88.014003']  # B from MINO (J-PARC E07)
-    - ['LL', 13, 5, 5, 6, 23.89, 2009, 'KEK E176', 'Aoki et al., Nucl. Phys. A 828, 191 (2009)', '10.1016/j.nuclphysa.2009.07.005']
-    - ['X', 13, 5, 6, 6, 0.82, 2009, 'KEK E176 (#10-09-06, #13-11-14)', 'Aoki et al., Nucl. Phys. A 828, 191 (2009)', '10.1016/j.nuclphysa.2009.07.005']  # Ξ⁻–¹²C "¹³ΞB"
-    - ['X', 15, 6, 7, 7, 1.15, 2015, 'KEK E373 (KISO)', 'Nakazawa et al., PTEP 2015, 033D02 (2015)', '10.1093/ptep/ptv008']  # Ξ⁻–¹⁴N "¹⁵ΞC"
+  # ---------- single Λ: B_Λ ----------
+  - {kind: L, A: 3, nameZ: 0, core: [0, 2], B: 1.11, dB: 1.43, how: one, weight: 100, pale: id, src: [rappold2013],
+    state: 状態未確定（nnΛ の候補）,
+    note: 存在が確かめられていない候補です（HypHI 実験の信号）。, note_en: A candidate whose existence is not confirmed (a signal in the HypHI experiment).,
+    why: Mainz の唯一の測定。HypHI の候補信号の質量 2993.7 ± 1.3 ± 0.6 MeV を Mainz が B_Λ にしたもの。JLab E12-17-003 の探索では有意なピークなし（Mainz）,
+    year: 2013, experiment: 'GSI HypHI', reference: 'Rappold et al., Phys. Rev. C 88, 041001(R) (2013)', doi: '10.1103/PhysRevC.88.041001'}
+  - {kind: L, A: 3, nameZ: 1, core: [1, 1], B: 0.174, dB: [0.110, 0.034], how: mean, weight: null, src: [mainz], state: 基底状態,
+    note: 測定によって値がばらつく（ハイパートライトン・パズル）ため、Mainz の平均を非対称な誤差つきで示しています。,
+    note_en: Measurements disagree (the hypertriton puzzle); the Mainz mean is shown with its asymmetric uncertainty.,
+    why: 'Mainz の平均（0.17427910123 +0.110055996201 −0.0341126346801、S = 1.89）。最近のエマルション・MAMI（A1）・J-PARC と、ALICE・STAR のデータを含む。測定によって値に差がある（ハイパートライトン・パズル）ので、幅を示す（共著者の確認、2026-12-12）',
+    year: 1957, experiment: 'Berkeley Bevatron emulsion', reference: 'Schneps et al., Phys. Rev. 106, 1062 (1957)', doi: '10.1103/PhysRev.106.1062'}
+  - {kind: L, A: 4, nameZ: 1, core: [1, 2], B: 2.108, dB: 0.034, how: mean, weight: null, src: [mainz], state: 基底状態, why: Mainz の平均,
+    year: 1957, experiment: 'Berkeley Bevatron emulsion', reference: 'Schneps et al., Phys. Rev. 106, 1062 (1957)', doi: '10.1103/PhysRev.106.1062'}
+  - {kind: L, A: 4, nameZ: 2, core: [2, 1], B: 2.343, dB: 0.033, how: mean, weight: null, src: [mainz], state: 基底状態, why: Mainz の平均,
+    year: 1957, experiment: 'Berkeley Bevatron emulsion', reference: 'Schneps et al., Phys. Rev. 106, 1062 (1957)', doi: '10.1103/PhysRev.106.1062'}
+  - {kind: L, A: 5, nameZ: 2, core: [2, 2], B: 3.12, dB: 0.045, how: max, weight: 44.6, src: [juric1973], state: 基底状態,
+    why: 'エマルションの測定だけでスペクトロメータの測定はない。Weight が最大の Jurič 1973 の合成値（Mainz の平均は 3.102 ± 0.030）',
+    year: 1957, experiment: 'Berkeley Bevatron emulsion', reference: 'Schneps et al., Phys. Rev. 106, 1062 (1957)', doi: '10.1103/PhysRev.106.1062'}
+  - {kind: L, A: 6, nameZ: 1, core: [1, 4], B: 4.0, dB: 1.1, how: one, weight: 100, pale: id, src: [agnello2012],
+    state: 候補（生成と崩壊を合わせて決めた値）,
+    note: 候補事象 3 例から求めた値で、存在は確かめられていません。, note_en: From three candidate events; its existence is not confirmed.,
+    why: FINUDA の候補 3 事象（Mainz の唯一の有効な測定、Mainz の注記も existence not verified）。J-PARC E10 の探索（Honda 2017）では見つかっていない,
+    year: 2012, experiment: 'FINUDA (DAΦNE)', reference: 'Agnello et al., Nucl. Phys. A 881, 269 (2012)', doi: '10.1016/j.nuclphysa.2012.02.015'}
+  - {kind: L, A: 6, nameZ: 2, core: [2, 3], B: 4.18, dB: 0.11, how: one, weight: 100, src: [pniewski1985], state: 基底状態,
+    why: 'Mainz の唯一の有効な測定（ほかは Weight 0）',
+    year: 1967, experiment: 'emulsion', reference: 'Gajewski et al., Nucl. Phys. B 1, 105 (1967)', doi: '10.1016/0550-3213(67)90095-8'}
+  - {kind: L, A: 6, nameZ: 3, core: [3, 2], B: 4.5, dB: 0.5, how: max, weight: 93.7, src: [bertini1981], state: 基底状態の領域（分光）,
+    why: 'スペクトロメータの測定は Bertini 1981 の 1 つで、Weight も最大。別解のある Schneps 1957 の事象は使わない',
+    year: 1957, experiment: 'Berkeley Bevatron emulsion', reference: 'Schneps et al., Phys. Rev. 106, 1062 (1957)', doi: '10.1103/PhysRev.106.1062'}
+  - {kind: L, A: 7, nameZ: 2, core: [2, 4], B: 5.55, dB: 0.15, how: max, weight: 45.9, src: [gogami2016a], state: 基底状態,
+    why: '一覧（2026-12-03）の判断: 測定どうしが合わない（Mainz の平均 5.064 ± 0.332 は S = 3.30）ため平均を使わず、Weight が最大の HKS（JLab E05-115）。Mainz はこの平均を our value として示しており、使わないとはしていない',
+    year: 1961, experiment: 'emulsion', reference: 'Prakash et al., Nuovo Cim. 21, 235 (1961)', doi: '10.1007/BF02832551'}
+  - {kind: L, A: 7, nameZ: 3, core: [3, 3], B: 5.619, dB: 0.060, how: mean, weight: null, src: [mainz], state: 基底状態, why: Mainz の平均（S = 1.50）,
+    year: 1957, experiment: 'Berkeley Bevatron emulsion', reference: 'Schneps et al., Phys. Rev. 106, 1062 (1957)', doi: '10.1103/PhysRev.106.1062'}
+  - {kind: L, A: 7, nameZ: 4, core: [4, 2], B: 5.16, dB: 0.089, how: one, weight: 100, src: [juric1973], state: 基底状態, why: Mainz の唯一の有効な測定,
+    year: 1967, experiment: 'emulsion', reference: 'Gajewski et al., Nucl. Phys. B 1, 105 (1967)', doi: '10.1016/0550-3213(67)90095-8'}
+  - {kind: L, A: 8, nameZ: 2, core: [2, 5], B: 7.16, dB: 0.70, how: one, weight: 100, src: [juric1973], state: 基底状態, why: Mainz の唯一の有効な測定,
+    year: 1973, experiment: 'emulsion', reference: 'Jurič et al., Nucl. Phys. B 52, 1 (1973)', doi: '10.1016/0550-3213(73)90084-9'}
+  - {kind: L, A: 8, nameZ: 3, core: [3, 4], B: 6.80, dB: 0.050, how: max, weight: 76.2, src: [juric1973], state: 基底状態,
+    why: 'エマルションの測定だけ。Weight が最大の Jurič 1973 の合成値（Mainz の平均は 6.781 ± 0.044）',
+    year: 1957, experiment: 'Berkeley Bevatron emulsion', reference: 'Schneps et al., Phys. Rev. 106, 1062 (1957)', doi: '10.1103/PhysRev.106.1062'}
+  - {kind: L, A: 8, nameZ: 4, core: [4, 3], B: 6.84, dB: 0.064, how: max, weight: 85.7, src: [juric1973], state: 基底状態,
+    why: 'エマルションの測定だけ。Weight が最大の Jurič 1973 の合成値（Mainz の平均は 6.811 ± 0.059）',
+    year: 1957, experiment: 'Berkeley Bevatron emulsion', reference: 'Schneps et al., Phys. Rev. 106, 1062 (1957)', doi: '10.1103/PhysRev.106.1062'}
+  - {kind: L, A: 9, nameZ: 3, core: [3, 5], B: 8.370, dB: 0.071, how: mean, weight: null, src: [mainz], state: 基底状態, why: Mainz の平均,
+    year: 1962, experiment: 'emulsion', reference: 'Crayton et al., Rev. Mod. Phys. 34, 186 (1962)', doi: '10.1103/RevModPhys.34.186'}
+  - {kind: L, A: 9, nameZ: 4, core: [4, 4], B: 6.614, dB: 0.072, how: mean, weight: null, src: [mainz], state: 基底状態, why: Mainz の平均（S = 1.83）,
+    year: 1957, experiment: 'Berkeley Bevatron emulsion', reference: 'Schneps et al., Phys. Rev. 106, 1062 (1957)', doi: '10.1103/PhysRev.106.1062'}
+  - {kind: L, A: 9, nameZ: 5, core: [5, 3], B: 8.29, dB: 0.18, how: one, weight: 100, src: [pniewski1985], state: 基底状態, why: Mainz の唯一の有効な測定,
+    year: 1973, experiment: 'emulsion', reference: 'Jurič et al., Nucl. Phys. B 52, 1 (1973)', doi: '10.1016/0550-3213(73)90084-9'}
+  - {kind: L, A: 10, nameZ: 3, core: [3, 6], B: null, dB: null, how: null, weight: null, src: [saha2005], state: 束縛領域の生成（準位は分離されていない）,
+    note: 生成は観測されていますが、準位が分かれておらず、結合エネルギーの値はありません。, note_en: 'Its production is observed, but the levels are not resolved and there is no binding energy.',
+    why: 生成の断面積だけで、基底状態の B_Λ は決まっていない（Mainz も値なし）,
+    year: 2005, experiment: 'KEK E521 (π⁻,K⁺)', reference: 'Saha et al., Phys. Rev. Lett. 94, 052502 (2005)', doi: '10.1103/PhysRevLett.94.052502'}
+  - {kind: L, A: 10, nameZ: 4, core: [4, 5], B: 8.60, dB: 0.17, how: max, weight: 62.1, src: [gogami2016b], state: 基底状態（分かれなかった 1⁻・2⁻ の二重項から補正）,
+    why: 'スペクトロメータの測定は HKS の 1 つで、Weight も最大（Mainz の平均は 8.793 ± 0.247）',
+    year: 1973, experiment: 'emulsion', reference: 'Jurič et al., Nucl. Phys. B 52, 1 (1973)', doi: '10.1016/0550-3213(73)90084-9'}
+  - {kind: L, A: 10, nameZ: 5, core: [5, 4], B: 8.89, dB: 0.13, how: max, weight: 28.0, src: [juric1973], state: 基底状態,
+    why: '一覧の判断: Mainz の平均 8.485 ± 0.250（S = 3.73）は使わず、古い較正（¹²ΛC を 10.76 MeV とした）の Hasegawa 1996（Weight 45 %）を除き、Weight が最大の Jurič 1973（28 %。Botta 2017 は 27 %）。Mainz は Hasegawa 1996 を平均に入れている',
+    year: 1973, experiment: 'emulsion', reference: 'Jurič et al., Nucl. Phys. B 52, 1 (1973)', doi: '10.1016/0550-3213(73)90084-9'}
+  - {kind: L, A: 11, nameZ: 5, core: [5, 5], B: 10.24, dB: 0.064, how: max, weight: 81.6, src: [juric1973], state: 基底状態,
+    why: 'スペクトロメータの測定は Botta 2017 の 1 つ（Weight 2 %）。Weight が最大の Jurič 1973 の合成値（Mainz の平均は 10.247 ± 0.058）',
+    year: 1960, experiment: 'Berkeley Bevatron emulsion', reference: 'Georgé et al., Nucl. Phys. 21, 599 (1960)', doi: '10.1016/0029-5582(60)90081-X'}
+  - {kind: L, A: 11, nameZ: 6, core: [6, 4], B: 13, dB: 6, how: one, weight: 100, src: [schneps1957], state: 崩壊事象からの値（1957 年のエマルション）,
+    why: Mainz の唯一の測定。誤差が大きい,
+    year: 1957, experiment: 'Berkeley Bevatron emulsion', reference: 'Schneps et al., Phys. Rev. 106, 1062 (1957)', doi: '10.1103/PhysRev.106.1062'}
+  - {kind: L, A: 12, nameZ: 5, core: [5, 6], B: 11.430, dB: 0.064, how: mean, weight: null, src: [mainz], state: 基底状態, why: Mainz の平均（S = 1.31）,
+    year: 1962, experiment: 'emulsion', reference: 'Crayton et al., Rev. Mod. Phys. 34, 186 (1962)', doi: '10.1103/RevModPhys.34.186'}
+  - {kind: L, A: 12, nameZ: 6, core: [6, 5], B: 11.57, dB: 0.11, how: max, weight: 64.7, src: [agnello2009, botta2017], state: 基底状態,
+    why: '一覧の判断: Mainz の平均 11.335 ± 0.126（S = 3.93）は使わず、Weight が最大の FINUDA（Agnello 2009、11.57 ± 0.04 stat.、Mainz の値）に、一覧が Botta 2017 の表 1 から補った系統誤差 ±0.10 を合わせた。この ±0.10 は Mainz にはなく、論文では確かめていない',
+    year: 1973, experiment: 'CERN (K⁻,π⁻)', reference: 'Faessler et al., Phys. Lett. B 46, 468 (1973)', doi: '10.1016/0370-2693(73)90168-8'}
+  - {kind: L, A: 13, nameZ: 6, core: [6, 6], B: 11.98, dB: 0.094, how: max, weight: 64.3, src: [botta2017], state: 基底状態,
+    why: '有効なスペクトロメータの測定は Botta 2017（KEK のデータの再較正）の 1 つで、Weight も最大（Mainz の平均は 11.876 ± 0.139）',
+    year: 1962, experiment: 'emulsion', reference: 'Crayton et al., Rev. Mod. Phys. 34, 186 (1962)', doi: '10.1103/RevModPhys.34.186'}
+  - {kind: L, A: 14, nameZ: 6, core: [6, 7], B: 12.17, dB: 0.33, how: one, weight: 100, src: [cantwell1974], state: 基底状態, why: Mainz の唯一の測定,
+    year: 1974, experiment: 'emulsion', reference: 'Cantwell et al., Nucl. Phys. A 236, 445 (1974)', doi: '10.1016/0375-9474(74)90266-8'}
+  - {kind: L, A: 14, nameZ: 7, core: [7, 6], B: null, dB: null, how: null, weight: null, src: [may1981], state: 準位のスペクトルを観測,
+    note: 準位のスペクトルが観測されています（結合エネルギーの値はありません）。, note_en: Its level spectrum is observed (there is no binding energy).,
+    why: 準位のスペクトルの報告だけで、B_Λ の値はない（Mainz も no published value）,
+    year: 1981, experiment: 'BNL AGS (K⁻,π⁻)', reference: 'May et al., Phys. Rev. Lett. 47, 1106 (1981)', doi: '10.1103/PhysRevLett.47.1106'}
+  - {kind: L, A: 15, nameZ: 7, core: [7, 7], B: 13.59, dB: 0.16, how: max, weight: 98.4, src: [juric1973], state: 基底状態,
+    why: 'スペクトロメータの測定は Botta 2017 の 1 つ（Weight 2 %）。Weight が最大の Jurič 1973 の合成値',
+    year: 1973, experiment: 'emulsion', reference: 'Jurič et al., Nucl. Phys. B 52, 1 (1973)', doi: '10.1016/0550-3213(73)90084-9'}
+  - {kind: L, A: 16, nameZ: 7, core: [7, 8], B: 13.76, dB: 0.16, how: one, weight: 100, src: [cusanno2009], state: 基底状態, why: Mainz の唯一の測定,
+    year: 2009, experiment: 'JLab Hall A (e,e′K⁺)', reference: 'Cusanno et al., Phys. Rev. Lett. 103, 202501 (2009)', doi: '10.1103/PhysRevLett.103.202501'}
+  - {kind: L, A: 16, nameZ: 8, core: [8, 7], B: 13.000, dB: 0.089, how: mean, weight: null, src: [mainz], state: 基底状態, why: Mainz の平均,
+    year: 1975, experiment: 'CERN (K⁻,π⁻)', reference: 'Brückner et al., Phys. Lett. B 55, 107 (1975)', doi: '10.1016/0370-2693(75)90198-7'}
+  - {kind: L, A: 18, nameZ: 8, core: [8, 9], B: null, dB: null, how: null, weight: null, src: [may1981], state: 準位のスペクトルを観測,
+    note: 準位のスペクトルが観測されています（結合エネルギーの値はありません）。, note_en: Its level spectrum is observed (there is no binding energy).,
+    why: 準位のスペクトルの報告だけで、B_Λ の値はない（Mainz も no published value）,
+    year: 1981, experiment: 'BNL AGS (K⁻,π⁻)', reference: 'May et al., Phys. Rev. Lett. 47, 1106 (1981)', doi: '10.1103/PhysRevLett.47.1106'}
+  - {kind: L, A: 19, nameZ: 9, core: [9, 9], B: null, dB: null, how: null, weight: null, src: [yang2018], state: 基底状態の二重項と低い励起準位を γ 線で決定,
+    note: γ 線で準位の構造が決まっています（結合エネルギーの値はありません）。, note_en: Its levels are known from γ rays (there is no binding energy).,
+    why: Mainz にない。γ 線の分光による観測で、準位の間隔は結合エネルギーとして使わない,
+    year: 2018, experiment: null, reference: 'Yang et al., Phys. Rev. Lett. 120, 132505 (2018)', doi: '10.1103/PhysRevLett.120.132505'}
+  - {kind: L, A: 27, nameZ: 13, core: [13, 13], B: null, dB: null, how: null, weight: null, src: [park2000], state: 弱崩壊の寿命を測定,
+    note: 寿命が測られています（結合エネルギーの値はありません）。, note_en: Its lifetime is measured (there is no binding energy).,
+    why: 'Mainz にあるのは寿命（203 ± 10 ps）だけ',
+    year: 2000, experiment: 'KEK 12-GeV PS (π⁺,K⁺)', reference: 'Park et al., Phys. Rev. C 61, 054004 (2000)', doi: '10.1103/PhysRevC.61.054004'}
+  - {kind: L, A: 28, nameZ: 13, core: [13, 14], B: null, dB: null, how: null, weight: null, pale: id, src: [seva2011], state: 束縛領域の質量スペクトル（予備結果）,
+    note: 予備結果です（最終的な結合エネルギーは出ていません）。, note_en: A preliminary result (no final binding energy).,
+    why: Mainz にない。JLab E01-011（HKS）のスペクトルの予備報告（²⁷ΛAl とは別）,
+    year: 2011, experiment: 'JLab Hall C HKS (e,e′K⁺)', reference: 'Ševa (E01-011), Fizika B 20, 35 (2011)', doi: null}
+  - {kind: L, A: 28, nameZ: 14, core: [14, 13], B: 16.41, dB: 0.28, how: mean, weight: null, src: [mainz], state: sΛ 準位（基底状態の領域）, why: Mainz の平均（S = 1.70）,
+    year: 1991, experiment: 'BNL AGS (π⁺,K⁺)', reference: 'Pile et al., Phys. Rev. Lett. 66, 2585 (1991)', doi: '10.1103/PhysRevLett.66.2585'}
+  - {kind: L, A: 32, nameZ: 16, core: [16, 15], B: 17.5, dB: 0.5, how: one, weight: 100, src: [bertini1979], state: sΛ 準位（基底状態の領域）, why: Mainz の唯一の値のある測定,
+    year: 1976, experiment: 'CERN (K⁻,π⁻)', reference: 'Brückner et al., Phys. Lett. B 62, 481 (1976)', doi: '10.1016/0370-2693(76)90689-4'}
+  - {kind: L, A: 40, nameZ: 20, core: [20, 19], B: 18.7, dB: 1.1, how: one, weight: 100, src: [pile1991], state: sΛ 準位（基底状態の領域）, why: Mainz の唯一の値のある測定,
+    year: 1976, experiment: 'CERN (K⁻,π⁻)', reference: 'Brückner et al., Phys. Lett. B 62, 481 (1976)', doi: '10.1016/0370-2693(76)90689-4'}
+  - {kind: L, A: 51, nameZ: 23, core: [23, 27], B: 19.97, dB: 0.26, how: mean, weight: null, src: [mainz], state: sΛ 準位（基底状態の領域）, why: Mainz の平均,
+    year: 1991, experiment: 'BNL AGS (π⁺,K⁺)', reference: 'Pile et al., Phys. Rev. Lett. 66, 2585 (1991)', doi: '10.1103/PhysRevLett.66.2585'}
+  - {kind: L, A: 52, nameZ: 23, core: [23, 28], B: 21.88, dB: 0.60, how: one, weight: 100, src: [gogami2014], state: 基底状態の二重項（3⁻・4⁻）のピーク,
+    why: Mainz の唯一の測定（JLab E05-115 の博士論文）,
+    year: 2014, experiment: 'JLab E05-115 (e,e′K⁺)', reference: 'Gogami, PhD thesis, Tohoku University (2014)', doi: '10.2172/1351527'}
+  - {kind: L, A: 56, nameZ: 26, core: [26, 29], B: null, dB: null, how: null, weight: null, src: [park2000], state: 弱崩壊の寿命を測定,
+    note: 寿命が測られています（結合エネルギーの値はありません）。, note_en: Its lifetime is measured (there is no binding energy).,
+    why: 'Mainz にあるのは寿命（215 ± 14 ps）だけ',
+    year: 2000, experiment: 'KEK 12-GeV PS (π⁺,K⁺)', reference: 'Park et al., Phys. Rev. C 61, 054004 (2000)', doi: '10.1103/PhysRevC.61.054004'}
+  - {kind: L, A: 89, nameZ: 39, core: [39, 49], B: 22.87, dB: 0.32, how: mean, weight: null, src: [mainz], state: sΛ 準位（基底状態の領域）, why: Mainz の平均（S = 1.44）,
+    year: 1991, experiment: 'BNL AGS (π⁺,K⁺)', reference: 'Pile et al., Phys. Rev. Lett. 66, 2585 (1991)', doi: '10.1103/PhysRevLett.66.2585'}
+  - {kind: L, A: 139, nameZ: 57, core: [57, 81], B: 23.8, dB: 1.0, how: one, weight: 100, src: [hasegawa1996], state: sΛ 準位（基底状態の領域）, why: Mainz の唯一の測定,
+    year: 1996, experiment: 'KEK 12-GeV PS (π⁺,K⁺)', reference: 'Hasegawa et al., Phys. Rev. C 53, 1210 (1996)', doi: '10.1103/PhysRevC.53.1210'}
+  - {kind: L, A: 208, nameZ: 82, core: [82, 125], B: 26.5, dB: 0.5, how: one, weight: 100, src: [hasegawa1996], state: sΛ 準位（基底状態の領域）, why: Mainz の唯一の測定,
+    year: 1996, experiment: 'KEK 12-GeV PS (π⁺,K⁺)', reference: 'Hasegawa et al., Phys. Rev. C 53, 1210 (1996)', doi: '10.1103/PhysRevC.53.1210'}
+  # ---------- Σ: B_Σ ----------
+  - {kind: S, A: 4, nameZ: 2, core: [1, 2], B: 3.30, dB: 0.74, how: mean, weight: null, src: [mainz, outa1994, nagae1998], state: 束縛状態（Σ⁺ + ³H のしきい値に対して）,
+    note: Σ⁺ + ³H のしきい値に対する束縛で、崩壊幅をもつ準束縛状態です。, note_en: 'Bound with respect to the Σ⁺ + ³H threshold: a quasi-bound state with a width.',
+    why: 'Mainz の平均（有効な 2 測定: Outa 1994 の 2.8 ± 0.7、Nagae 1998 の 4.4 ± 0.3 ± 1.0、Weight 69.0 %・31.0 %、S = 1.27）。Hayano 1989 は Outa 1994 の再評価の下にあり Weight 0',
+    year: 1989, experiment: 'KEK (K⁻,π⁻)', reference: 'Hayano et al., Phys. Lett. B 231, 355 (1989)', doi: '10.1016/0370-2693(89)90675-8'}
+  # ---------- double Λ: B_ΛΛ ----------
+  - {kind: LL, A: 6, nameZ: 2, core: [2, 2], B: 6.91, dB: 0.16, how: max, weight: 100, event: NAGARA, src: [ahn2013], state: 基底状態,
+    why: NAGARA 事象の再評価値（初報 Takahashi 2001 と同じ事象なので 1 つとして扱う）,
+    year: 2001, experiment: 'KEK E373 (NAGARA)', reference: 'Takahashi et al., Phys. Rev. Lett. 87, 212502 (2001)', doi: '10.1103/PhysRevLett.87.212502'}
+  - {kind: LL, A: 8, nameZ: 3, core: [3, 3], B: null, dB: null, how: null, weight: null, pale: id, event: D001, src: [nyaw2020], state: 未確定（D001 事象の別の解釈）,
+    note: D001 事象の別の解釈です（主な解釈は ¹⁰ΛΛBe）。, note_en: An alternative interpretation of the D001 event (the main one is ¹⁰ΛΛBe).,
+    why: '一覧による: 論文の表の値は B_ΛΛ − B_Ξ なので B_ΛΛ は空欄。Mainz にない。論文の中身は確かめていない（J-STAGE で書誌だけ確認）',
+    year: 2020, experiment: null, reference: 'Nyaw et al., Bull. Soc. Photogr. Imag. Japan 30, 22 (2020)', doi: '10.11454/ephotogrst.30.2_22'}
+  - {kind: LL, A: 10, nameZ: 4, core: [4, 4], B: 14.7, dB: 0.4, how: max, weight: 100, pale: value, event: Danysz, src: [davis2005], state: 基底状態（解釈付き）,
+    note: 娘核の励起を考えて再評価した値で、解釈を含みます。, note_en: A re-evaluation that assumes an excited daughter; the value rests on that interpretation.,
+    why: Danysz 事象の Davis 2005 の再評価（Mainz の唯一の有効な値）。MINO 事象の別解（Mainz は除外）と DEMACHI-YANAGI 事象の励起状態の値は使わない,
+    year: 1963, experiment: 'emulsion (Danysz event)', reference: 'Danysz et al., Nucl. Phys. 49, 121 (1963)', doi: '10.1016/0029-5582(63)90080-4'}
+  - {kind: LL, A: 11, nameZ: 4, core: [4, 5], B: 19.07, dB: 0.11, how: max, weight: 100, pale: id, event: MINO, src: [ekawa2019], state: 基底状態（帰属の仮定つき）,
+    note: MINO 事象の最も有力な解釈です。¹⁰ΛΛBe、¹²ΛΛBe* とする解釈もあります。, note_en: The most likely interpretation of the MINO event; it may also be ¹⁰ΛΛBe or ¹²ΛΛBe*.,
+    why: MINO 事象（Weight 100 %）。最も有力だが一意の同定ではない。HIDA・MIKAGE 事象の別解は Weight 0,
+    year: 2013, experiment: 'KEK E373 (HIDA)', reference: 'Ahn et al., Phys. Rev. C 88, 014003 (2013)', doi: '10.1103/PhysRevC.88.014003'}
+  - {kind: LL, A: 12, nameZ: 4, core: [4, 6], B: 22.48, dB: 1.21, how: max, weight: 100, pale: id, event: HIDA, src: [ahn2013], state: 基底状態（帰属の仮定つき）,
+    note: HIDA 事象を ¹²ΛΛBe とする解釈です。¹¹ΛΛBe とする解釈もあります。, note_en: The HIDA event read as ¹²ΛΛBe; it may also be ¹¹ΛΛBe.,
+    why: HIDA 事象の解釈の 1 つ（Weight 100 %）。MINO の ¹²ΛΛBe* は励起状態なので平均しない（Mainz も Weight 0）,
+    year: 2013, experiment: 'KEK E373 (HIDA)', reference: 'Ahn et al., Phys. Rev. C 88, 014003 (2013)', doi: '10.1103/PhysRevC.88.014003'}
+  - {kind: LL, A: 13, nameZ: 5, core: [5, 6], B: 25.57, dB: 1.18, how: unique, weight: 26.0, event: 'J-PARC E07 (He 2025)', src: [he2025], state: 基底状態,
+    note: Ξ⁻ が原子の 3D 軌道から吸収されたと仮定した値です。, note_en: Assumes that the Ξ⁻ was captured from the atomic 3D orbit.,
+    why: '一意に同定された 2025 年の事象（25.57 ± 1.18 stat. ± 0.07 syst.）を、Weight の大きい旧 KEK E176 事象（23.3 ± 0.7、74.0 %）より優先。Mainz の平均は 23.889 ± 0.995（S = 1.65）',
+    year: 2009, experiment: 'KEK E176', reference: 'Aoki et al., Nucl. Phys. A 828, 191 (2009)', doi: '10.1016/j.nuclphysa.2009.07.005'}
+  # ---------- Ξ: B_Ξ⁻ ----------
+  - {kind: X, A: 12, nameZ: 4, core: [5, 6], B: 8.9, dB: [4.05, 3.40], how: paper, weight: null, pale: value, src: [ichikawa2024], state: 束縛ピークの候補（ガウス関数 2 つのモデル）,
+    note: スペクトルを 2 つのガウス関数で表したときの値で、別のモデルも同じくらいよく合います。, note_en: The value when the spectrum is fitted with two Gaussians; another model fits about as well.,
+    why: 'Mainz にない。8.9 ± 1.4 stat. +3.8 −3.1 syst.（論文の要旨で確認）。Breit–Wigner 1 つのモデル（−2.7 MeV）も同程度に合う',
+    year: 2024, experiment: 'J-PARC K1.8 (K⁻,K⁺)', reference: 'Ichikawa et al., Prog. Theor. Exp. Phys. 2024, 091D01', doi: '10.1093/ptep/ptae133'}
+  - {kind: X, A: 13, nameZ: 5, core: [6, 6], B: 0.82, dB: 0.14, how: paper, weight: null, pale: value, event: 'KEK E176 #10-09-06, #13-11-14', src: [friedman2022, aoki2009],
+    state: Coulomb の助けによる 1p 状態（解釈）,
+    note: ¹²C + Ξ⁻ の 1p 状態とする解釈による値で、基底状態の値ではありません。, note_en: From reading the events as a 1p state of ¹²C + Ξ⁻; not a ground-state value.,
+    why: Mainz にない。E176 の 2 事象のうち誤差の小さい値（Friedman & Gal の表 1）,
+    year: 2009, experiment: 'KEK E176 (#10-09-06, #13-11-14)', reference: 'Aoki et al., Nucl. Phys. A 828, 191 (2009)', doi: '10.1016/j.nuclphysa.2009.07.005'}
+  - {kind: X, A: 15, nameZ: 6, core: [7, 7], B: 1.27, dB: 0.21, how: max, weight: 43.3, pale: value, event: IBUKI, src: [hayakawa2021, friedman2023], state: Coulomb の助けによる 1p 状態（解釈）,
+    note: ¹⁴N + Ξ⁻ の 1p 状態とする解釈による値で、基底状態の値ではありません。, note_en: From reading the event as a 1p state of ¹⁴N + Ξ⁻; not a ground-state value.,
+    why: 'Mainz の 3 事象（平均 3.529 ± 1.483 は S = 10.73 で、状態の違う値を含む）は平均せず、Weight が最大の IBUKI（J-PARC E07）。1s とされる別の事象とは平均しない',
+    year: 2015, experiment: 'KEK E373 (KISO)', reference: 'Nakazawa et al., PTEP 2015, 033D02 (2015)', doi: '10.1093/ptep/ptv008'}
