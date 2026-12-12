@@ -1,13 +1,21 @@
-289Lv:
-  ME: 184460.0
-  dME: 500.0
+288Lv:
+  ME: 182240.0
+  dME: 510.0
   ME_est: true
-  T: 16 ms
-  T_est: true
-  BR: ['A ?']
+  T: 3.0 ms
+  dT: '1.6'
+  BR: [A~100, 'SF ?']
+
+289Lv:
+  ME: 184250.0
+  dME: 380.0
+  ME_est: true
+  T: 18 ms
+  dT: '10'
+  BR: [A~100, 'SF ?']
 
 290Lv:
-  ME: 185030.0
+  ME: 184880.0
   dME: 550.0
   ME_est: true
   T: 9 ms
@@ -17,8 +25,8 @@
   BR: [A~100, 'SF ?']
 
 291Lv:
-  ME: 187240.0
-  dME: 620.0
+  ME: 187180.0
+  dME: 610.0
   ME_est: true
   T: 26 ms
   dT: '12'
@@ -26,18 +34,18 @@
   BR: [A~100, 'SF ?']
 
 292Lv:
-  ME: 188130.0
+  ME: 188120.0
   dME: 760.0
   ME_est: true
-  T: 16 ms
-  dT: '6'
+  T: 15 ms
+  dT: '5'
   Jpi: 0+
   Year: 2004
   BR: [A~100, 'SF ?']
 
 293Lv:
-  ME: 190570.0
-  dME: 520.0
+  ME: 190520.0
+  dME: 480.0
   ME_est: true
   T: 70 ms
   dT: '30'

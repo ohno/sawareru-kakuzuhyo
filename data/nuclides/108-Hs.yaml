@@ -1,7 +1,24 @@
-263Hs:
-  ME: 119680.0
-  dME: 200.0
+261Hs:
+  ME: 119020.0
+  dME: 400.0
   ME_est: true
+  T: 10 μs
+  T_est: true
+  Jpi: 1/2+#
+  BR: ['A ?', 'SF ?']
+
+262Hs:
+  ME: 118650.0
+  dME: 300.0
+  ME_est: true
+  T: 100 μs
+  T_est: true
+  Jpi: 0+
+  BR: ['A ?', 'SF ?']
+
+263Hs:
+  ME: 119670.0
+  dME: 80.0
   T: 0.9 ms
   dT: '0.4'
   Jpi: 3/2+#
@@ -15,8 +32,8 @@
       BR: [A~100, 'SF ?']
 
 264Hs:
-  ME: 119563.0
-  dME: 29.0
+  ME: 119569.0
+  dME: 27.0
   T: 0.7 s
   dT: '0.3'
   Jpi: 0+
@@ -24,8 +41,8 @@
   BR: [A=70 30, SF=30 30]
 
 265Hs:
-  ME: 120900.0
-  dME: 24.0
+  ME: 120903.0
+  dME: 23.0
   T: 1.96 ms
   dT: '0.16'
   Jpi: 3/2+#
@@ -39,8 +56,8 @@
       BR: [A~100, 'IT ?']
 
 266Hs:
-  ME: 121140.0
-  dME: 27.0
+  ME: 121149.0
+  dME: 25.0
   T: 3.0 ms
   dT: '0.6'
   Jpi: 0+
@@ -51,20 +68,21 @@
       Ex: 1100.0
       T: 280 ms
       Jpi: 9-#
-      BR: [A~100]
+      BR: [A~100, 'SF ?', 'IT ?']
 
 267Hs:
-  ME: 122660.0
-  dME: 100.0
-  ME_est: true
-  T: 55 ms
+  ME: 122580.0
+  dME: 60.0
+  T: 57 ms
   dT: '11'
+  Jpi: 7/2+#
   Year: 1995
-  BR: [A>80, 'SF ?']
+  BR: [A~100, 'SF ?']
   Iso:
     - Lbl: m
       Ex: 39.0
-      T: 990 μs
+      T: 988 μs
+      Jpi: 1/2-#
       BR: ['A=?', 'IT ?']
 
 268Hs:
@@ -75,17 +93,24 @@
   dT: '1.1'
   Jpi: 0+
   Year: 2010
-  BR: [A~100]
+  BR: [A=100]
 
 269Hs:
-  ME: 124490.0
-  dME: 130.0
+  ME: 124530.0
+  dME: 80.0
   ME_est: true
-  T: 15 s
-  dT: '7'
+  T: 16 s
+  dT: '5'
   Jpi: 9/2+#
   Year: 1996
   BR: [A=100]
+  Iso:
+    - Lbl: m
+      Ex: 30.0
+      Ex_est: true
+      T: 11 s
+      Jpi: 3/2-#
+      BR: [A=100]
 
 270Hs:
   ME: 125110.0
@@ -98,34 +123,42 @@
   BR: [A~100, 'SF ?']
 
 271Hs:
-  ME: 127690.0
-  dME: 280.0
+  ME: 127670.0
+  dME: 170.0
   ME_est: true
-  T: 10 s
-  T_est: true
+  T: 70 s
+  dT: '40'
+  Jpi: 11/2-#
   Year: 2008
-  BR: ['A ?', 'SF ?']
+  BR: [A~100, 'SF ?']
+  Iso:
+    - Lbl: m
+      Ex: 30.0
+      Ex_est: true
+      T: 11 s
+      Jpi: 3/2-#
+      BR: [A~100, 'SF ?']
 
 272Hs:
-  ME: 129000.0
-  dME: 510.0
+  ME: 128990.0
+  dME: 470.0
   ME_est: true
-  T: 10 s
-  T_est: true
+  T: 0.24 s
+  dT: '0.13'
   Jpi: 0+
-  BR: ['A ?', 'SF ?']
+  BR: [A=100]
 
 273Hs:
-  ME: 131770.0
+  ME: 131730.0
   dME: 370.0
   ME_est: true
-  T: 1060 ms
-  dT: '500'
+  T: 770 ms
+  dT: '235'
   Year: 2010
   BR: [A~100, 'SF ?']
 
 274Hs:
-  ME: 133410.0
+  ME: 133380.0
   dME: 470.0
   ME_est: true
   T: 500 ms
@@ -134,16 +167,16 @@
   BR: ['A ?', 'SF ?']
 
 275Hs:
-  ME: 136490.0
-  dME: 590.0
+  ME: 136400.0
+  dME: 580.0
   ME_est: true
-  T: 280 ms
-  dT: '130'
+  T: 660 ms
+  dT: '180'
   Year: 2004
-  BR: [A=100]
+  BR: [A~100, 'SF ?']
 
 276Hs:
-  ME: 138190.0
+  ME: 138130.0
   dME: 720.0
   ME_est: true
   T: 100 ms
@@ -152,22 +185,24 @@
   BR: ['A ?', 'SF ?']
 
 277Hs:
-  ME: 141380.0
+  ME: 141220.0
   dME: 450.0
   ME_est: true
-  T: 12 ms
-  dT: '9'
+  T: 50 ms
+  dT: '25'
+  Jpi: 1/2+#
   Year: 2010
   BR: [SF~100, 'A ?']
   Iso:
     - Lbl: m
-      Ex: 100.0
+      Ex: 200.0
       Ex_est: true
       T: 130 s
-      BR: [SF=100]
+      Jpi: 13/2-#
+      BR: [SF~100, 'IT ?']
 
 278Hs:
-  ME: 143220.0
+  ME: 143120.0
   dME: 300.0
   ME_est: true
   T: 2 s
@@ -177,7 +212,7 @@
   BR: [SF~100, 'A ?']
 
 279Hs:
-  ME: 146500.0
+  ME: 146410.0
   dME: 600.0
   ME_est: true
   T: 1 s

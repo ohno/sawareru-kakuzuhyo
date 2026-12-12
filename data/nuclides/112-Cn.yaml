@@ -1,5 +1,5 @@
 276Cn:
-  ME: 150360.0
+  ME: 150420.0
   dME: 500.0
   ME_est: true
   T: 100 μs
@@ -8,8 +8,8 @@
   BR: ['A ?', 'SF ?']
 
 277Cn:
-  ME: 152330.0
-  dME: 150.0
+  ME: 152260.0
+  dME: 110.0
   ME_est: true
   T: 790 μs
   dT: '330'
@@ -17,7 +17,7 @@
   BR: [A=100]
 
 278Cn:
-  ME: 152840.0
+  ME: 152610.0
   dME: 440.0
   ME_est: true
   T: 2 ms
@@ -26,7 +26,7 @@
   BR: ['A ?', 'SF ?']
 
 279Cn:
-  ME: 155020.0
+  ME: 154680.0
   dME: 400.0
   ME_est: true
   T: 60 μs
@@ -34,87 +34,88 @@
   BR: ['A ?', 'SF ?']
 
 280Cn:
-  ME: 155650.0
-  dME: 580.0
+  ME: 155430.0
+  dME: 510.0
   ME_est: true
-  T: 5 ms
-  T_est: true
+  T: 19 μs
+  dT: '12'
   Jpi: 0+
-  BR: ['A ?', 'SF ?']
-
-281Cn:
-  ME: 157950.0
-  dME: 400.0
-  ME_est: true
-  T: 180 ms
-  dT: '80'
-  Year: 2010
-  BR: [A~100, 'SF ?']
-
-282Cn:
-  ME: 158830.0
-  dME: 550.0
-  ME_est: true
-  T: 1.1 ms
-  dT: '0.3'
-  Jpi: 0+
-  Year: 2004
   BR: [SF~100, 'A ?']
 
-283Cn:
-  ME: 161340.0
-  dME: 620.0
+281Cn:
+  ME: 157740.0
+  dME: 370.0
   ME_est: true
-  T: 4.7 s
-  dT: '0.8'
+  T: 220 ms
+  dT: '60'
+  Year: 2010
+  BR: [A=83 10, SF=17 10]
+
+282Cn:
+  ME: 158710.0
+  dME: 550.0
+  ME_est: true
+  T: 0.92 ms
+  dT: '0.16'
+  Jpi: 0+
   Year: 2004
-  BR: [A=81, SF=19]
+  BR: [SF=100]
+
+283Cn:
+  ME: 161280.0
+  dME: 600.0
+  ME_est: true
+  T: 3.8 s
+  dT: '0.4'
+  Year: 2004
+  BR: [A=84.3 33, SF=15.7 33]
 
 284Cn:
   ME: 162420.0
   dME: 760.0
   ME_est: true
-  T: 102 ms
-  dT: '17'
+  T: 113 ms
+  dT: '15'
   Jpi: 0+
   Year: 2004
-  BR: [SF=100]
+  BR: [SF=96.7 28, A=3.3 28]
 
 285Cn:
-  ME: 165090.0
-  dME: 510.0
+  ME: 165060.0
+  dME: 470.0
   ME_est: true
-  T: 30 s
-  dT: '8'
+  T: 43 s
+  dT: '7'
+  Jpi: 1/2+#
   Year: 2004
   BR: [A=100]
   Iso:
     - Lbl: m
-      Ex: 530.0
+      Ex: 510.0
       Ex_est: true
       T: 15 s
       BR: [A=100]
 
 286Cn:
-  ME: 166450.0
-  dME: 700.0
+  ME: 166440.0
+  dME: 370.0
   ME_est: true
-  T: 30 s
-  dT: '30'
+  T: 72 s
+  dT: '57'
   Jpi: 0+
   Year: 2016
   BR: [A~100, 'SF ?']
 
 287Cn:
-  ME: 169370.0
-  dME: 700.0
+  ME: 169290.0
+  dME: 640.0
   ME_est: true
-  T: 30 s
-  T_est: true
-  BR: ['A ?', 'SF ?']
+  T: 41 s
+  dT: '23'
+  BR: [A~100, 'SF ?']
 
 288Cn:
-  ME: 170930.0
+  ME: 170900.0
   dME: 700.0
   ME_est: true
   T: 10 s

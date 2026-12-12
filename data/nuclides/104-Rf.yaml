@@ -1,77 +1,100 @@
-253Rf:
-  ME: 93640.0
-  dME: 410.0
+252Rf:
+  ME: 93140.0
+  dME: 300.0
   ME_est: true
-  T: 13 ms
-  dT: '5'
-  Jpi: (7/2)(+#)
-  Year: 1997
-  BR: [SF~100, 'A ?']
+  T: 100 ns
+  dT: '60'
+  Jpi: 0+
+  BR: [SF=100]
   Iso:
     - Lbl: m
-      Ex: 200.0
+      Ex: 1000.0
       Ex_est: true
-      T: 52 μs
-      Jpi: (1/2)(+#)
+      T: 14 μs
+      Jpi: (6+)
+      BR: [SF<90, IT>10]
+
+253Rf:
+  ME: 93710.0
+  dME: 110.0
+  ME_est: true
+  T: 9.9 ms
+  dT: '1.2'
+  Jpi: (1/2+)
+  Year: 1997
+  BR: [SF=83 6, A=17 6]
+  Iso:
+    - Lbl: m
+      Ex: 110.0
+      Ex_est: true
+      T: 52.8 μs
+      Jpi: (7/2+)
       BR: [SF~100, 'A ?']
+    - Lbl: n
+      Ex: 1200.0
+      Ex_est: true
+      T: 0.8 ms
+      Jpi: 23/2-#
+      BR: [IT~100, 'A ?']
 
 254Rf:
-  ME: 93200.0
+  ME: 93250.0
   dME: 280.0
   ME_est: true
   T: 22.9 μs
   dT: '1.0'
   Jpi: 0+
   Year: 1997
-  BR: [SF~100, A<1.5]
+  BR: [SF~100, 'A ?']
   Iso:
     - Lbl: m
       Ex: 1300.0
       Ex_est: true
       T: 4.3 μs
       Jpi: 8-#
-      BR: [IT~100, SF<10]
+      BR: [IT~100, 'SF ?']
     - Lbl: n
       Ex: 2000.0
       Ex_est: true
       T: 247 μs
       Jpi: 16+#
-      BR: [IT~100, SF<40]
+      BR: [IT~100, 'SF ?']
 
 255Rf:
-  ME: 94330.0
-  dME: 180.0
-  ME_est: true
-  T: 1.63 s
-  dT: '0.05'
+  ME: 94326.0
+  dME: 13.0
+  T: 1.67 s
+  dT: '0.03'
   Jpi: (9/2-)
   Year: 1975
-  BR: [A=52.8 22, SF=47.2 22, B+<6]
+  BR: [SF=50.2 10, A=49.7 10, B+=0.06 2]
   Iso:
     - Lbl: m
       Ex: 150.0
-      T: 43 μs
+      T: 50 μs
       Jpi: (5/2+)
       BR: [IT=100]
     - Lbl: n
-      Ex: 1050.0
-      T: 16 μs
+      Ex: 1103.0
+      Ex_est: true
+      T: 22 μs
       Jpi: 19/2+#
       BR: [IT=100]
     - Lbl: p
-      Ex: 1300.0
-      T: 41 μs
+      Ex: 1303.0
+      Ex_est: true
+      T: 45 μs
       Jpi: 25/2+#
       BR: [IT=100]
 
 256Rf:
-  ME: 94222.0
+  ME: 94221.0
   dME: 18.0
   T: 6.60 ms
   dT: '0.05'
   Jpi: 0+
   Year: 1975
-  BR: [SF=99.69 10, A=0.31 10]
+  BR: [SF=99.70 7, A=0.30 7]
   Iso:
     - Lbl: m
       Ex: 1120.0
@@ -92,28 +115,28 @@
       BR: [IT=100, 'SF ?']
 
 257Rf:
-  ME: 95866.0
-  dME: 11.0
-  T: 5.0 s
-  dT: '0.2'
+  ME: 95870.0
+  dME: 8.0
+  T: 5.04 s
+  dT: '0.14'
   Jpi: (1/2+)
   Year: 1969
   BR: [A=89.3 14, B+=9.4 14, SF=1.3 3]
   Iso:
     - Lbl: m
-      Ex: 73.0
-      T: 4.5 s
+      Ex: 70.0
+      T: 4.38 s
       Jpi: 11/2-#
-      BR: [A=88.5 15, B+=11.5 15, 'SF ?']
+      BR: [A=81.0 25, IT=13.8 26, B+=4.8 6, SF=0.4 2]
     - Lbl: n
-      Ex: 1155.0
+      Ex: 1152.0
       T: 106 μs
       Jpi: 21/2+#
       BR: [IT=100]
 
 258Rf:
-  ME: 96344.0
-  dME: 16.0
+  ME: 96354.0
+  dME: 13.0
   T: 12.5 ms
   dT: '0.5'
   Jpi: 0+
@@ -124,48 +147,49 @@
       Ex: 1200.0
       Ex_est: true
       T: 3.4 ms
-      BR: ['IT= ?', 'A ?', 'B+ ?']
+      Jpi: 5+#
+      BR: [IT~100, 'A ?', 'B+ ?']
     - Lbl: n
       Ex: 1500.0
       Ex_est: true
       T: 15 μs
-      BR: ['IT ?', 'SF ?']
+      BR: [IT~100, 'SF ?']
 
 259Rf:
-  ME: 98370.0
-  dME: 70.0
-  ME_est: true
+  ME: 98287.0
+  dME: 18.0
   T: 2.63 s
   dT: '0.26'
   Jpi: 3/2+#
   Year: 1969
-  BR: [A=85 4, B+=15 4, SF<3]
+  BR: [A=85 4, B+=15 4, 'SF ?']
 
 260Rf:
   ME: 99150.0
   dME: 200.0
   ME_est: true
-  T: 21 ms
-  dT: '1'
+  T: 20.7 ms
+  dT: '0.9'
   Jpi: 0+
   Year: 1985
   BR: [SF~100, 'A ?', 'B+ ?']
 
 261Rf:
-  ME: 101320.0
-  dME: 70.0
-  T: 2.1 s
-  dT: '0.2'
-  Jpi: 3/2+#
+  ME: 101290.0
+  dME: 50.0
+  ME_est: true
+  T: 69.9 s
+  dT: '2.5'
+  Jpi: 7/2+#
   Year: 1970
-  BR: [SF=82 4, A=18 4]
+  BR: [A~100, 'B+ ?', 'SF ?']
   Iso:
     - Lbl: m
-      Ex: 70.0
+      Ex: 20.0
       Ex_est: true
-      T: 74 s
-      Jpi: 11/2-#
-      BR: [A~100, 'B+ ?', 'SF ?']
+      T: 2.12 s
+      Jpi: 3/2+#
+      BR: [SF=82 4, A=18 4]
 
 262Rf:
   ME: 102390.0
@@ -175,7 +199,7 @@
   dT: '100'
   Jpi: 0+
   Year: 1985
-  BR: [SF~100]
+  BR: [SF=100]
   Iso:
     - Lbl: m
       Ex: 1000.0
@@ -185,25 +209,26 @@
       BR: [SF=100]
 
 263Rf:
-  ME: 104760.0
+  ME: 104750.0
   dME: 150.0
   ME_est: true
-  T: 11 m
+  T: 7 s
   dT: '3'
+  Jpi: 1/2-#
   Year: 2003
-  BR: [SF~100, 'A ?']
+  BR: [SF~100, 'A=?']
 
 264Rf:
-  ME: 106080.0
+  ME: 106060.0
   dME: 360.0
   ME_est: true
   T: 1 h
   T_est: true
   Jpi: 0+
-  BR: ['A ?']
+  BR: [A=100]
 
 265Rf:
-  ME: 108690.0
+  ME: 108680.0
   dME: 360.0
   ME_est: true
   T: 1.6 m
@@ -213,7 +238,7 @@
   BR: [SF~100, 'A ?']
 
 266Rf:
-  ME: 110140.0
+  ME: 110120.0
   dME: 410.0
   ME_est: true
   T: 4 h
@@ -225,8 +250,9 @@
   ME: 113440.0
   dME: 580.0
   ME_est: true
-  T: 2.5 h
-  dT: '1.5'
+  T: 55 m
+  dT: '18'
+  Jpi: 11/2-#
   Year: 2004
   BR: [SF=100]
 

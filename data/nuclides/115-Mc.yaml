@@ -1,33 +1,41 @@
-287Mc:
-  ME: 177750.0
-  dME: 440.0
+286Mc:
+  ME: 177100.0
+  dME: 380.0
   ME_est: true
-  T: 60 ms
-  dT: '30'
+  T: 80 s
+  dT: '60'
+  BR: [A~100, 'SF ?']
+
+287Mc:
+  ME: 177840.0
+  dME: 410.0
+  ME_est: true
+  T: 46 ms
+  dT: '17'
   Year: 2004
   BR: [A=100]
 
 288Mc:
-  ME: 179670.0
+  ME: 179880.0
   dME: 540.0
   ME_est: true
-  T: 177 ms
-  dT: '20'
+  T: 194 ms
+  dT: '14'
   Year: 2004
   BR: [A=100]
 
 289Mc:
-  ME: 180680.0
+  ME: 180890.0
   dME: 780.0
   ME_est: true
-  T: 410 ms
-  dT: '150'
+  T: 260 ms
+  dT: '40'
   Year: 2010
   BR: [A=100]
 
 290Mc:
-  ME: 182790.0
-  dME: 590.0
+  ME: 183130.0
+  dME: 600.0
   ME_est: true
   T: 840 ms
   dT: '360'
@@ -35,7 +43,7 @@
   BR: [A=100]
 
 291Mc:
-  ME: 184180.0
+  ME: 184380.0
   dME: 740.0
   ME_est: true
   T: 1 s
@@ -43,8 +51,8 @@
   BR: ['A ?', 'SF ?']
 
 292Mc:
-  ME: 186600.0
-  dME: 700.0
+  ME: 186820.0
+  dME: 730.0
   ME_est: true
   T: 5 s
   T_est: true

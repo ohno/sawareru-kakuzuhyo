@@ -40,8 +40,8 @@ const MODE_SHIFT = {
   'B-': [1, -1], 'B+': [-1, 1], EC: [-1, 1], 'e+': [-1, 1], 'EC+B+': [-1, 1],
   A: [-2, -2], p: [-1, 0], '2p': [-2, 0], '3p': [-3, 0], n: [0, -1], '2n': [0, -2], '3n': [0, -3], d: [-1, -1],
   'B-n': [1, -2], 'B-2n': [1, -3], 'B-3n': [1, -4], 'B-4n': [1, -5], 'B-p': [0, -1], 'B-d': [0, -2], 'B-t': [0, -3], 'B-A': [-1, -3],
-  'B+p': [-2, 1], 'B+2p': [-3, 1], 'B+3p': [-4, 1], 'B+A': [-3, -1], 'B+pA': [-4, -1],
-  '2B-': [2, -2], '2B+': [-2, 2], IT: [0, 0],
+  'B+p': [-2, 1], 'B+2p': [-3, 1], 'B+3p': [-4, 1], 'B+A': [-3, -1], 'B+pA': [-4, -1], 'B+3Ap': [-8, -5],
+  '2B-': [2, -2], '2B+': [-2, 2], IT: [0, 0], '2G': [0, 0],
 };
 const FISSION = new Set(['SF', 'B-SF', 'B+SF', 'ECSF']);
 const CLUSTER_RE = /^(\d+)([A-Z][a-z]?)(\+.*)?$/; // the emission of a light nucleus, e.g. 14C
@@ -57,10 +57,12 @@ export function modeCategory(m) {
 }
 
 export function modeLabel(m) {
-  const cl = m.match(CLUSTER_RE);
+  // a light nucleus emitted (¹⁴C); not 2B+, double β⁺ decay, which the pattern would also take
+  const cl = !MODE_SHIFT[m] && m.match(CLUSTER_RE);
   if (cl) return sup(cl[1]) + cl[2] + (cl[3] ? '+…' : '');
   if (m === 'e+') return 'β⁺';
-  return m.replace(/^2B-/, '2β⁻').replace(/^2B\+/, '2β⁺').replace(/^B-/, 'β⁻').replace(/^B\+/, 'β⁺').replace(/A$/, 'α');
+  if (m === '2G') return '2γ';
+  return m.replace(/^2B-/, '2β⁻').replace(/^2B\+/, '2β⁺').replace(/^B-/, 'β⁻').replace(/^B\+/, 'β⁺').replace(/A$/, 'α').replace(/(\d)A/, '$1α');
 }
 
 const MODE_DESC = EN ? {
@@ -70,7 +72,8 @@ const MODE_DESC = EN ? {
   'B-n': 'β-delayed neutron emission', 'B-2n': 'β-delayed two-neutron emission', 'B-3n': 'β-delayed three-neutron emission', 'B-4n': 'β-delayed four-neutron emission',
   'B-p': 'β⁻-delayed proton emission', 'B-d': 'β⁻-delayed deuteron emission', 'B-t': 'β⁻-delayed triton emission', 'B-A': 'β⁻-delayed α emission',
   'B+p': 'β-delayed proton emission', 'B+2p': 'β-delayed two-proton emission', 'B+3p': 'β-delayed three-proton emission', 'B+A': 'β-delayed α emission', 'B+pA': 'β-delayed proton and α emission',
-  '2B-': 'Double β⁻ decay', '2B+': 'Double β⁺ decay', IT: 'Isomeric transition',
+  'B+3Ap': 'β-delayed emission of three α particles and a proton',
+  '2B-': 'Double β⁻ decay', '2B+': 'Double β⁺ decay (including double electron capture)', IT: 'Isomeric transition', '2G': 'Double γ decay',
 } : {
   'B-': 'β⁻崩壊', 'B+': 'β⁺崩壊（電子捕獲を含む）', EC: '電子捕獲', 'e+': '陽電子放出', 'EC+B+': '電子捕獲＋β⁺',
   A: 'α崩壊', SF: '自発核分裂', 'B-SF': 'β⁻遅発核分裂', 'B+SF': 'β⁺遅発核分裂',
@@ -78,7 +81,8 @@ const MODE_DESC = EN ? {
   'B-n': 'β遅発中性子放出', 'B-2n': 'β遅発2中性子放出', 'B-3n': 'β遅発3中性子放出', 'B-4n': 'β遅発4中性子放出',
   'B-p': 'β⁻遅発陽子放出', 'B-d': 'β⁻遅発重陽子放出', 'B-t': 'β⁻遅発三重陽子放出', 'B-A': 'β⁻遅発α放出',
   'B+p': 'β遅発陽子放出', 'B+2p': 'β遅発2陽子放出', 'B+3p': 'β遅発3陽子放出', 'B+A': 'β遅発α放出', 'B+pA': 'β遅発陽子・α放出',
-  '2B-': '二重β⁻崩壊', '2B+': '二重β⁺崩壊', IT: '核異性体転移',
+  'B+3Ap': 'β遅発3α・陽子放出',
+  '2B-': '二重β⁻崩壊', '2B+': '二重β⁺崩壊（二重電子捕獲を含む）', IT: '核異性体転移', '2G': '二重γ崩壊',
 };
 export const modeDesc = (m) => MODE_DESC[m] || (CLUSTER_RE.test(m) ? tr('クラスター崩壊', 'Cluster decay') : m);
 
@@ -108,8 +112,8 @@ export function primaryCategory(nuc) {
 }
 
 // ---------- what the data file leaves out because it follows from Z, N and the ground-state masses ----------
-// AME2020 mass excesses (keV) of the neutron, ¹H and ⁴He
-const ME_N = 8071.3181, ME_H = 7288.971064, ME_HE4 = 2424.91587;
+// AME2026 mass excesses (keV) of the neutron, ¹H and ⁴He
+const ME_N = 8071.31807, ME_H = 7288.97108, ME_HE4 = 2424.91636;
 /** binding energy per nucleon (keV) of a nuclide with mass excess `me` (keV) */
 export const bindingPerNucleon = (z, n, me) => (z * ME_H + n * ME_N - me) / (z + n);
 // separation energies and Q values: Σ sign × Δ(Z + dz, N + dn) + constant
@@ -149,12 +153,12 @@ export function deriveFromMasses(nuclides) {
 
 // ---------- the quantities behind the heights and the continuous colors ----------
 const log10 = Math.log10;
-const BA_FE56 = 8790.356; // keV, NUBASE2020 ground-state B/A of ⁵⁶Fe (the reference "zero" height)
+const BA_FE56 = 8790.346; // keV, NUBASE2026 ground-state B/A of ⁵⁶Fe (the reference "zero" height)
 // B/A in keV; the free neutron and ¹H have no binding at all
 const baOf = (n) => (n.ba !== undefined ? n.ba : n.a === 1 ? 0 : undefined);
 export const feDeficit = (n) => (baOf(n) !== undefined ? (BA_FE56 - baOf(n)) / 1000 : null);
-const ME_MIN = -91652.8; // keV, the lowest mass excess (¹¹⁸Sn)
-const MEA_FE56 = -60607.16 / 56; // keV per nucleon; ⁵⁶Fe has the lowest mass per nucleon of all nuclides
+const ME_MIN = -91652.53; // keV, the lowest mass excess (¹¹⁸Sn, NUBASE2026)
+const MEA_FE56 = -60606.6 / 56; // keV per nucleon (NUBASE2026); ⁵⁶Fe has the lowest mass per nucleon of all nuclides
 
 /**
  * A quantity drawn linearly: a column `k` high per unit, kept between `min` and `cap`, and `missing` high where the

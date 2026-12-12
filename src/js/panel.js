@@ -193,7 +193,7 @@ export function detailHtml(nuc, idx, graph, { theme, minBranch = 1, generations 
   if (nuc.fuel) badges.push(`<span class="badge on-color" style="--c:${FUEL_GROUPS[nuc.fuel].color}">${FUEL_GROUPS[nuc.fuel].name}</span>`);
   if (nuc.ab !== undefined && !nuc.st) badges.push(`<span class="badge plain">${tr('天然存在比', 'Natural abundance')} ${nuc.ab} %</span>`);
   if (nuc.p) badges.push(`<span class="badge plain">${tr('未発見（理論予測）', 'Undiscovered (theoretical prediction)')}</span>`);
-  else if (nuc.x) badges.push(`<span class="badge plain">${tr('NUBASE2020 未収録', 'Not in NUBASE2020')}</span>`);
+  else if (nuc.x) badges.push(`<span class="badge plain">${tr('NUBASE2026 未収録', 'Not in NUBASE2026')}</span>`);
   else if (nuc.fd) badges.push(`<span class="badge plain">${tr('NUBASE2020 では未発見', 'Undiscovered in NUBASE2020')}</span>`);
   else if (nuc.ub) badges.push(`<span class="badge plain">${tr('未発見・非束縛（推定値）', 'Undiscovered, unbound (estimate)')}</span>`);
   else if (!nuc.y) badges.push(`<span class="badge plain">${tr('未発見', 'Undiscovered')}</span>`);
@@ -242,7 +242,8 @@ export function detailHtml(nuc, idx, graph, { theme, minBranch = 1, generations 
   const hasChain = !nuc.st && (nuc.d || []).length > 0;
   const sources = [
     tr('# は系統性からの推定値', '# marks an estimate from systematics'),
-    tr('核データ: NUBASE2020 (Kondev et al., Chin. Phys. C 45, 030001)', 'Nuclear data: NUBASE2020 (Kondev et al., Chin. Phys. C 45, 030001)'),
+    tr('核データ: NUBASE2026 (Kondev et al., Chin. Phys. C 50, 120001)。発見年は NUBASE2020 と FRIB Discovery of Nuclides Project',
+      'Nuclear data: NUBASE2026 (Kondev et al., Chin. Phys. C 50, 120001); years of discovery from NUBASE2020 and the FRIB Discovery of Nuclides Project'),
     nuc.rk || nuc.fd ? tr('発見機関: FRIB Discovery of Nuclides Project', 'Discovering laboratory: FRIB Discovery of Nuclides Project') : '',
     nuc.fyc || nuc.fyi ? `${tr('核分裂収率', 'Fission yields')}: ${esc(FY_SOURCE)}` : '',
     nuc.mk ? tr('質量: KTUY05 質量公式による予測（Koura et al., Prog. Theor. Phys. 113, 305 (2005)）',
@@ -337,7 +338,7 @@ function chainFlowHtml(idx, graph, route) {
       'After spontaneous fission (SF), the chain follows one example fragment as a rough guide (the heavy peak at A ≈ 140, or an even split for A ≳ 256; charge from the UCD approximation). Real fission gives many different nuclei and also releases neutrons.')}</p>`
     : '';
   const total = tr(`全 ${path.length - 1} 段の崩壊（中間を省略）`, `${path.length - 1} decay steps in all (the middle ones left out)`);
-  // a step whose branch is not surely the largest (only limits, or no value: ²³⁰Np, β⁺ < 97 % beside α > 3 %) makes the
+  // a step whose branch is not surely the largest (only limits, or no value: ²³⁰Np, α and β⁺ without a value) makes the
   // whole path one example of where the decays may go
   const unsure = path.some((s) => s.unsure)
     ? `<p class="flow-caveat"><b>${FLOW_EXAMPLE}</b>${tr(

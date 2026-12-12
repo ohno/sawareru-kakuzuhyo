@@ -1,57 +1,57 @@
 284Fl:
-  ME: 168780.0
-  dME: 660.0
+  ME: 168580.0
+  dME: 510.0
   ME_est: true
-  T: 3.1 ms
-  dT: '1.3'
+  T: 3.2 ms
+  dT: '0.8'
   Jpi: 0+
   Year: 2015
-  BR: [SF~100, 'A ?']
+  BR: [SF=70 14, A=30 14]
 
 285Fl:
-  ME: 170930.0
-  dME: 400.0
+  ME: 170760.0
+  dME: 380.0
   ME_est: true
-  T: 210 ms
-  dT: '100'
+  T: 100 ms
+  dT: '30'
   Year: 2010
-  BR: [A~100, SF<20]
+  BR: [A~100, 'SF ?']
 
 286Fl:
-  ME: 171610.0
+  ME: 171460.0
   dME: 550.0
   ME_est: true
-  T: 130 ms
-  dT: '30'
+  T: 109 ms
+  dT: '15'
   Jpi: 0+
   Year: 2004
-  BR: [A=59 11, SF=41 11]
+  BR: [A=55 8, SF=45 8]
 
 287Fl:
-  ME: 173930.0
-  dME: 620.0
+  ME: 173860.0
+  dME: 600.0
   ME_est: true
-  T: 510 ms
-  dT: '120'
+  T: 376 ms
+  dT: '45'
   Year: 2004
   BR: [A~100, 'SF ?']
 
 288Fl:
-  ME: 174920.0
+  ME: 174900.0
   dME: 760.0
   ME_est: true
-  T: 653 ms
-  dT: '113'
+  T: 633 ms
+  dT: '90'
   Jpi: 0+
   Year: 2004
   BR: [A~100, 'SF ?']
 
 289Fl:
-  ME: 177470.0
-  dME: 510.0
+  ME: 177420.0
+  dME: 470.0
   ME_est: true
-  T: 2.1 s
-  dT: '0.6'
+  T: 2.4 s
+  dT: '0.5'
   Year: 2004
   BR: [A~100, 'SF ?']
   Iso:
@@ -59,22 +59,23 @@
       Ex: 750.0
       Ex_est: true
       T: 1.1 s
+      Jpi: 3/2+#
       BR: [A=100]
 
 290Fl:
-  ME: 178730.0
-  dME: 700.0
+  ME: 178720.0
+  dME: 380.0
   ME_est: true
-  T: 80 s
-  dT: '60'
+  T: 1.17 s
+  dT: '0.09'
   Jpi: 0+
   Year: 2016
-  BR: [A~100, 'SF ?', B+<50]
+  BR: [A~100, SF<50]
 
 291Fl:
-  ME: 181500.0
-  dME: 700.0
+  ME: 181420.0
+  dME: 640.0
   ME_est: true
-  T: 10 s
-  T_est: true
-  BR: ['A ?', 'SF ?']
+  T: 4.8 s
+  dT: '2.6'
+  BR: [A~100, 'SF ?']

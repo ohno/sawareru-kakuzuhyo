@@ -1,6 +1,15 @@
+259Bh:
+  ME: 112300.0
+  dME: 300.0
+  ME_est: true
+  T: 10 ms
+  T_est: true
+  Jpi: 5/2-#
+  BR: ['A ?', 'B+ ?', 'SF ?']
+
 260Bh:
-  ME: 113120.0
-  dME: 200.0
+  ME: 113190.0
+  dME: 270.0
   ME_est: true
   T: 41 ms
   dT: '14'
@@ -8,57 +17,67 @@
   BR: [A~100, 'B+ ?', 'SF ?']
 
 261Bh:
-  ME: 113080.0
+  ME: 113060.0
   dME: 180.0
   T: 12.8 ms
   dT: '3.2'
-  Jpi: (5/2-)
+  Jpi: 5/2-#
   Year: 1989
   BR: [A~100, 'SF ?']
 
 262Bh:
-  ME: 114250.0
-  dME: 90.0
-  T: 84 ms
-  dT: '11'
+  ME: 114330.0
+  dME: 150.0
+  ME_est: true
+  T: 90 ms
+  dT: '9'
+  Jpi: 6-#
   Year: 1981
-  BR: [A~100, SF<20]
+  BR: [A~100, 'SF ?']
   Iso:
     - Lbl: m
-      Ex: 220.0
+      Ex: 60.0
+      Ex_est: true
       T: 9.5 ms
+      Jpi: 1-#
       BR: [A~100, 'SF ?']
+    - Lbl: n
+      Ex: 280.0
+      Ex_est: true
+      T: 5 ms
+      Jpi: 10+#
+      BR: [A~100, 'IT ?']
 
 263Bh:
-  ME: 114500.0
-  dME: 310.0
+  ME: 114530.0
+  dME: 300.0
   ME_est: true
   T: 200 ms
   T_est: true
   Jpi: 5/2-#
-  BR: ['A ?']
+  BR: [A=100]
 
 264Bh:
-  ME: 115960.0
-  dME: 180.0
+  ME: 115950.0
+  dME: 160.0
   ME_est: true
   T: 1.07 s
   dT: '0.21'
   Year: 1995
-  BR: [A~86, SF~14, 'B+ ?']
+  BR: [A~85, SF~15, 'B+ ?']
 
 265Bh:
-  ME: 116400.0
+  ME: 116370.0
   dME: 240.0
   ME_est: true
   T: 1.19 s
   dT: '0.52'
   Jpi: 5/2-#
   Year: 2004
-  BR: ['A=?']
+  BR: [A~100, 'SF ?']
 
 266Bh:
-  ME: 118100.0
+  ME: 118110.0
   dME: 160.0
   ME_est: true
   T: 10.6 s
@@ -70,58 +89,59 @@
   ME: 118770.0
   dME: 260.0
   ME_est: true
-  T: 22 s
-  dT: '10'
+  T: 19 s
+  dT: '6'
   Jpi: 5/2-#
   Year: 2000
   BR: [A=100]
 
 268Bh:
-  ME: 120710.0
-  dME: 380.0
+  ME: 120720.0
+  dME: 390.0
   ME_est: true
   T: 190 s
   T_est: true
   BR: ['A ?', 'SF ?']
 
 269Bh:
-  ME: 121480.0
+  ME: 121590.0
   dME: 370.0
   ME_est: true
   T: 1 m
   T_est: true
   Jpi: 5/2-#
-  BR: ['A ?']
+  BR: [A=100]
 
 270Bh:
-  ME: 124230.0
-  dME: 300.0
+  ME: 124290.0
+  dME: 290.0
   ME_est: true
-  T: 3.8 m
-  dT: '3.0'
+  T: 5 m
+  dT: '3'
   Year: 2007
   BR: [A=100]
 
 271Bh:
-  ME: 125860.0
+  ME: 125900.0
   dME: 380.0
   ME_est: true
-  T: 2.9 s
-  dT: '1.9'
+  T: 3.7 s
+  dT: '1.6'
+  Jpi: 5/2-#
   Year: 2013
   BR: [A=100]
 
 272Bh:
-  ME: 128790.0
+  ME: 128890.0
   dME: 530.0
   ME_est: true
-  T: 11.3 s
-  dT: '1.8'
+  T: 8.8 s
+  dT: '0.7'
   Year: 2004
-  BR: [A~100]
+  BR: [A=100]
 
 273Bh:
-  ME: 130680.0
+  ME: 130720.0
   dME: 660.0
   ME_est: true
   T: 1 m
@@ -143,8 +163,7 @@
   ME_est: true
   T: 1 m
   T_est: true
-  Jpi: 5/2-#
-  BR: ['SF ?']
+  BR: [SF=100]
 
 276Bh:
   ME: 138950.0
@@ -155,7 +174,7 @@
   BR: ['A ?', 'SF ?']
 
 277Bh:
-  ME: 141100.0
+  ME: 141130.0
   dME: 600.0
   ME_est: true
   T: 10 s
@@ -163,7 +182,7 @@
   BR: ['A ?', 'SF ?']
 
 278Bh:
-  ME: 144370.0
+  ME: 144440.0
   dME: 400.0
   ME_est: true
   T: 2 s

@@ -6,7 +6,7 @@
 
 | ファイル | 内容 | 出典 |
 |---|---|---|
-| [`nuclides/`](nuclides/)（元素ごとに 1 ファイル） | 核種の質量・半減期・崩壊・発見年 | F.G. Kondev et al., *Chin. Phys. C* **45**, 030001 (2021)（NUBASE2020、[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)）。データは [IAEA AMDC](https://www-nds.iaea.org/amdc/) |
+| [`nuclides/`](nuclides/)（元素ごとに 1 ファイル） | 核種の質量・半減期・崩壊・発見年 | F.G. Kondev et al., *Chin. Phys. C* **50**, 120001 (2026)（NUBASE2026）。データは [IAEA AMDC](https://nds.iaea.org/amdc/)。発見年は NUBASE2026 にないため F.G. Kondev et al., *Chin. Phys. C* **45**, 030001 (2021)（NUBASE2020、[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)）。中性子・¹H・⁴He の質量超過の定数は W.J. Huang et al., *Chin. Phys. C* **50**, 120003 (2026)（AME2026） |
 | `elements.yaml` | 元素名、元素の紹介、特徴的な同位体、元素の発見年 | 発見年は Wikipedia "[Timeline of chemical element discoveries](https://en.wikipedia.org/wiki/Timeline_of_chemical_element_discoveries)"、ほかはこのアプリのために作成 |
 | `abundances.yaml` | 宇宙での元素の存在量 | K. Lodders, M. Bergemann, H. Palme, *Space Sci. Rev.* **221**, 23 (2025)、表は [doi:10.5281/zenodo.14988840](https://doi.org/10.5281/zenodo.14988840)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)） |
 | `discoveries.yaml` | 原子核の発見（年・研究所・論文。理研で発見された原子核もここから） | FRIB Nuclear Data Group, Discovery of Nuclides Project, Isotope Database, [doi:10.11578/frib/2279152](https://doi.org/10.11578/frib/2279152)（2026-09-25 版） |
@@ -26,7 +26,7 @@ The same table in English, shown by the app in English mode (same rows, in the s
 
 | File | Contents | Source |
 |---|---|---|
-| [`nuclides/`](nuclides/) (one file per element) | Masses, half-lives, decays and years of discovery of the nuclides | F.G. Kondev et al., *Chin. Phys. C* **45**, 030001 (2021) (NUBASE2020, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)); data from [IAEA AMDC](https://www-nds.iaea.org/amdc/) |
+| [`nuclides/`](nuclides/) (one file per element) | Masses, half-lives, decays and years of discovery of the nuclides | F.G. Kondev et al., *Chin. Phys. C* **50**, 120001 (2026) (NUBASE2026); data from [IAEA AMDC](https://nds.iaea.org/amdc/). Years of discovery, which NUBASE2026 does not give, from F.G. Kondev et al., *Chin. Phys. C* **45**, 030001 (2021) (NUBASE2020, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)); the mass excesses of the neutron, ¹H and ⁴He from W.J. Huang et al., *Chin. Phys. C* **50**, 120003 (2026) (AME2026) |
 | `elements.yaml` | Element names, introductions of the elements, notable isotopes, years of discovery of the elements | Years of discovery from Wikipedia "[Timeline of chemical element discoveries](https://en.wikipedia.org/wiki/Timeline_of_chemical_element_discoveries)"; the rest written for this app |
 | `abundances.yaml` | Abundances of the elements in the universe | K. Lodders, M. Bergemann, H. Palme, *Space Sci. Rev.* **221**, 23 (2025); tables at [doi:10.5281/zenodo.14988840](https://doi.org/10.5281/zenodo.14988840) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) |
 | `discoveries.yaml` | Discoveries of nuclides (year, laboratory, paper), the nuclei discovered at RIKEN among them | FRIB Nuclear Data Group, Discovery of Nuclides Project, Isotope Database, [doi:10.11578/frib/2279152](https://doi.org/10.11578/frib/2279152) (version of 2026-09-25) |

@@ -1,5 +1,5 @@
 159Re:
-  ME: -14810.0
+  ME: -14710.0
   dME: 310.0
   ME_est: true
   T: 40 μs
@@ -32,10 +32,10 @@
       BR: [IT=100]
 
 161Re:
-  ME: -20840.0
-  dME: 150.0
+  ME: -20640.0
+  dME: 40.0
   T: 440 μs
-  dT: '1'
+  dT: '10'
   Jpi: 1/2+
   Year: 1979
   BR: [p~100, 'A ?']
@@ -47,54 +47,53 @@
       BR: [A=93.0 3, p=7.0 3]
 
 162Re:
-  ME: -22450.0
-  dME: 200.0
-  ME_est: true
+  ME: -22400.0
+  dME: 50.0
   T: 107 ms
   dT: '13'
   Jpi: (2)-
   Year: 1979
-  BR: [A=94 6, 'B+ ?']
+  BR: [A=94 6, B+=6 6]
   Iso:
     - Lbl: m
       Ex: 175.0
       T: 77 ms
       Jpi: (9)+
-      BR: [A=91 5, 'B+ ?']
+      BR: [A=91 5, B+=9 5]
 
 163Re:
-  ME: -26002.0
-  dME: 19.0
+  ME: -25996.0
+  dME: 14.0
   T: 390 ms
   dT: '70'
   Jpi: 1/2+
   Year: 1979
-  BR: ['B+ ?', A=32 3]
+  BR: [B+=68 3, A=32 3]
   Iso:
     - Lbl: m
       Ex: 120.0
       T: 214 ms
       Jpi: 11/2-
-      BR: [A=66 4, 'B+ ?']
+      BR: [A=66 4, B+=34 4]
 
 164Re:
-  ME: -27470.0
-  dME: 50.0
-  T: 719 ms
-  dT: '89'
-  Jpi: (2)-
+  ME: -27420.0
+  dME: 60.0
+  T: 890 ms
+  dT: '130'
+  Jpi: (9+)
   Year: 1979
-  BR: ['A=?', 'B+ ?']
+  BR: [B+=97 1, A=3 1]
   Iso:
     - Lbl: m
-      Ex: -50.0
-      T: 890 ms
-      Jpi: (9,10)+
-      BR: ['B+ ?', A=3 1]
+      Ex: 100.0
+      T: 719 ms
+      Jpi: (2-)
+      BR: ['A=?', 'B+ ?']
 
 165Re:
-  ME: -30659.0
-  dME: 24.0
+  ME: -30682.0
+  dME: 23.0
   T: 1.6 s
   dT: '0.6'
   Jpi: (1/2+)
@@ -102,86 +101,93 @@
   BR: [B+=86 8, A=14 8]
   Iso:
     - Lbl: m
-      Ex: 28.0
+      Ex: 56.0
       T: 1.74 s
       Jpi: (11/2-)
       BR: [B+=87 1, A=13 1]
 
 166Re:
-  ME: -31840.0
-  dME: 90.0
-  T: 2.25 s
-  dT: '0.21'
-  Jpi: (7+)
+  ME: -31780.0
+  dME: 80.0
+  T: 2.28 s
+  dT: '0.18'
+  Jpi: 6+#
   Year: 1978
   BR: [B+=88 7, A=12 7]
   Iso:
-    - Lbl: p
+    - Lbl: m
       Ex: 280.0
       Ex_est: true
       T: 3 s
-      Jpi: 3-#
+      Jpi: 2-#
       BR: ['B+ ?', 'A ?', 'IT ?']
 
 167Re:
-  ME: -34830.0
+  ME: -34800.0
   dME: 40.0
   ME_est: true
   T: 3.4 s
   dT: '0.4'
-  Jpi: 9/2-
+  Jpi: (9/2-)
   Year: 1992
-  BR: [A~100, 'B+=?']
+  BR: [B+~100, 'A ?']
   Iso:
     - Lbl: m
-      Ex: 131.0
+      Ex: 94.0
       Ex_est: true
       T: 5.9 s
       Jpi: 1/2+
-      BR: ['B+ ?', 'A=?']
+      BR: ['A=?', 'B+ ?']
 
 168Re:
-  ME: -35790.0
-  dME: 30.0
+  ME: -35660.0
+  dME: 100.0
+  ME_est: true
   T: 4.4 s
   dT: '0.1'
-  Jpi: (7+)
+  Jpi: 6-#
   Year: 1992
-  BR: [B+~100, A~0.005]
-
-169Re:
-  ME: -38409.0
-  dME: 11.0
-  T: 8.1 s
-  dT: '0.5'
-  Jpi: (9/2-)
-  Year: 1978
-  BR: ['B+=?', A=0.005 3]
+  BR: [B+~99.995, A~0.005]
   Iso:
     - Lbl: m
-      Ex: 175.0
-      T: 15.1 s
-      Jpi: (1/2+,3/2+)
-      BR: ['B+ ?', 'A= ?', 'IT ?']
+      Ex: 213.0
+      T: 6 s
+      Jpi: 3-#
+      BR: ['B+ ?', 'IT ?']
+
+169Re:
+  ME: -38417.0
+  dME: 10.0
+  T: 8.3 s
+  dT: '0.3'
+  Jpi: (9/2-)
+  Year: 1978
+  BR: [B+=99.995 3, A=0.005 3]
+  Iso:
+    - Lbl: m
+      Ex: 185.0
+      T: 16.3 s
+      Jpi: 1/2+
+      BR: ['B+ ?', 'A=?', 'IT ?']
 
 170Re:
-  ME: -38904.0
+  ME: -38903.0
   dME: 11.0
-  T: '>1 s'
-  T_est: true
-  Jpi: (8-,9-)#
+  T: 8.97 s
+  dT: '0.20'
+  Jpi: 6-#
   Year: 1974
   BR: [B+=100]
   Iso:
     - Lbl: m
-      Ex: 73.0
-      T: 9.2 s
-      Jpi: (5+)
+      Ex: 75.0
+      T: <8 s
+      Jpi: 2+#
       BR: ['B+=?', 'IT ?']
     - Lbl: n
       Ex: 210.1
       T: 130 ns
-      Jpi: (6,7,8,9)
+      Jpi: 7+#
       BR: [IT=100]
 
 171Re:
@@ -194,7 +200,7 @@
   BR: [B+=100]
 
 172Re:
-  ME: -41570.0
+  ME: -41560.0
   dME: 40.0
   T: 55 s
   dT: '5'
@@ -230,7 +236,7 @@
     - Lbl: m
       Ex: 100.0
       Ex_est: true
-      T: 1 m
+      T: '>1 μs'
       Jpi: 7+#
       BR: ['IT ?', 'B+ ?']
 
@@ -274,8 +280,8 @@
       BR: [IT=100]
 
 178Re:
-  ME: -45653.0
-  dME: 28.0
+  ME: -45645.0
+  dME: 20.0
   T: 13.2 m
   dT: '0.2'
   Jpi: (3+)
@@ -309,8 +315,8 @@
       BR: [IT=100]
 
 180Re:
-  ME: -45837.0
-  dME: 21.0
+  ME: -45838.0
+  dME: 20.0
   T: 2.46 m
   dT: '0.03'
   Jpi: (1)-
@@ -333,8 +339,8 @@
 181Re:
   ME: -46517.0
   dME: 13.0
-  T: 19.9 h
-  dT: '0.7'
+  T: 19.4 h
+  dT: '0.5'
   Jpi: 5/2+*
   Year: 1957
   BR: [B+=100]
@@ -403,20 +409,20 @@
 184Re:
   ME: -44220.0
   dME: 4.0
-  T: 35.4 d
-  dT: '0.7'
+  T: 35.42 d
+  dT: '0.14'
   Jpi: 3-
   Year: 1940
   BR: [B+=100]
   Iso:
     - Lbl: m
       Ex: 188.0463
-      T: 169 d
+      T: 177.25 d
       Jpi: 8+
       BR: [IT=74.5 8, EC=25.5 8]
 
 185Re:
-  ME: -43819.0
+  ME: -43819.1
   dME: 0.8
   T: stable
   Jpi: 5/2+*
@@ -436,19 +442,24 @@
   dT: '0.0005'
   Jpi: 1-*
   Year: 1939
-  BR: [B-=92.53 10, EC=7.47 10]
+  BR: [B-=92.50 10, EC=7.50 10]
   Iso:
     - Lbl: m
       Ex: 148.2
       T: ~200 ky
       Jpi: (8+)
       BR: [IT~100, 'B- ?']
+    - Lbl: n
+      Ex: 180.2
+      T: ~3 ms
+      Jpi: (6-)
+      BR: [IT=100]
 
 187Re:
   ME: -41216.5
   dME: 0.7
   T: 41.6 Gy
-  dT: '0.02'
+  dT: '0.4'
   Jpi: 5/2+*
   Year: 1931
   IS: 62.6
@@ -491,9 +502,9 @@
   Iso:
     - Lbl: m
       Ex: 125.0
-      T: 2 μs
+      T: ~2 μs
       Jpi: 9/2-
-      BR: ['IT ?']
+      BR: [IT=100]
     - Lbl: n
       Ex: 1770.9
       T: 223 μs
@@ -526,9 +537,9 @@
   Iso:
     - Lbl: m
       Ex: 145.0
-      T: 20 μs
+      T: ~15 μs
       Jpi: 9/2-
-      BR: ['IT ?']
+      BR: [IT=100]
     - Lbl: n
       Ex: 1601.5
       T: 50.6 μs
@@ -536,8 +547,8 @@
       BR: [IT=100]
 
 192Re:
-  ME: -31590.0
-  dME: 70.0
+  ME: -31680.0
+  dME: 40.0
   T: 15.4 s
   dT: '0.5'
   Jpi: (0-)
@@ -561,7 +572,7 @@
   T_est: true
   Jpi: 5/2+#
   Year: 1999
-  BR: ['B- ?']
+  BR: [B-=100]
   Iso:
     - Lbl: m
       Ex: 146.0
@@ -609,10 +620,10 @@
   ME: -22360.0
   dME: 300.0
   ME_est: true
-  T: 2.4 s
-  dT: '1.5'
+  T: 2.6 s
+  dT: '1.0'
   Year: 2008
-  BR: ['B- ?']
+  BR: [B-=100]
   Iso:
     - Lbl: m
       Ex: 120.0
@@ -624,22 +635,20 @@
   ME: -20350.0
   dME: 300.0
   ME_est: true
-  T: 400 ms
-  dT: '>300ns'
-  T_est: true
+  T: 1.4 s
+  dT: '1.2'
   Jpi: 5/2+#
   Year: 2009
-  BR: ['B- ?']
+  BR: [B-=100]
 
 198Re:
   ME: -16990.0
   dME: 400.0
   ME_est: true
-  T: 1 s
-  dT: '>300ns'
-  T_est: true
+  T: 1.1 s
+  dT: '0.8'
   Year: 2009
-  BR: ['B- ?', 'B-n ?']
+  BR: [B-=100, 'B-n ?']
 
 199Re:
   ME: -14730.0
@@ -650,4 +659,21 @@
   T_est: true
   Jpi: 5/2+#
   Year: 2012
-  BR: ['B- ?']
+  BR: [B-=100]
+
+200Re:
+  ME: -11000.0
+  dME: 300.0
+  ME_est: true
+  T: 70 ms
+  T_est: true
+  BR: [B-=100]
+
+201Re:
+  ME: -8100.0
+  dME: 300.0
+  ME_est: true
+  T: 10 ms
+  T_est: true
+  Jpi: 5/2+#
+  BR: [B-=100]

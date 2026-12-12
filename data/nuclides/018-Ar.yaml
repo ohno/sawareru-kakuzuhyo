@@ -1,24 +1,25 @@
 29Ar:
-  ME: 37970.0
-  dME: 440.0
+  ME: 36120.0
+  dME: 200.0
   ME_est: true
+  T: 1 ms
+  dT: '>100ns'
+  T_est: true
   Jpi: 5/2+#
   Year: 2018
   BR: [2p=100]
 
 30Ar:
-  ME: 22070.0
-  dME: 180.0
-  ME_est: true
+  ME: 21180.0
+  dME: 80.0
   T: <10 ps
   Jpi: 0+
   Year: 2015
   BR: [2p=100]
 
 31Ar:
-  ME: 11330.0
-  dME: 200.0
-  ME_est: true
+  ME: 11294.0
+  dME: 13.0
   T: 15.0 ms
   dT: '0.3'
   Jpi: 5/2+*
@@ -37,8 +38,8 @@
 33Ar:
   ME: -9384.3
   dME: 0.4
-  T: 173.0 ms
-  dT: '2.0'
+  T: 174.3 ms
+  dT: '1.1'
   Jpi: 1/2+
   Year: 1964
   BR: [B+=100, B+p=38.7 8]
@@ -55,20 +56,20 @@
 35Ar:
   ME: -23047.3
   dME: 0.7
-  T: 1.7756 s
-  dT: '0.0010'
+  T: 1.7755 s
+  dT: '0.0014'
   Jpi: 3/2+
   Year: 1940
   BR: [B+=100]
 
 36Ar:
-  ME: -30231.542
+  ME: -30231.543
   dME: 0.027
   T: stable
   Jpi: 0+
   Year: 1920
   IS: 0.3336
-  BR: ['2B+ ?']
+  BR: [2B+=100]
 
 37Ar:
   ME: -30947.68
@@ -90,15 +91,15 @@
 39Ar:
   ME: -33242.0
   dME: 5.0
-  T: 268 y
-  dT: '8'
+  T: 302 y
+  dT: '10'
   Jpi: 7/2-*
   Year: 1950
   BR: [B-=100]
 
 40Ar:
-  ME: -35039.9
-  dME: 0.0022
+  ME: -35039.904249
+  dME: 0.001897
   T: stable
   Jpi: 0+
   Year: 1920
@@ -116,8 +117,8 @@
 42Ar:
   ME: -34423.0
   dME: 6.0
-  T: 32.9 y
-  dT: '1.1'
+  T: 34.5 y
+  dT: '1.7'
   Jpi: 0+
   Year: 1952
   BR: [B-=100]
@@ -145,7 +146,7 @@
   dME: 0.5
   T: 21.48 s
   dT: '0.15'
-  Jpi: (5/2-,7/2-)
+  Jpi: (7/2)-
   Year: 1974
   BR: [B-=100]
 
@@ -161,36 +162,34 @@
 47Ar:
   ME: -25367.3
   dME: 1.2
-  T: 1.23 s
-  dT: '0.03'
+  T: 1.32 s
+  dT: '0.05'
   Jpi: (3/2)-
   Year: 1985
-  BR: [B-=100, B-n<0.2]
+  BR: [B-=100, B-n=0.10 6]
 
 48Ar:
-  ME: -22355.0
-  dME: 17.0
-  T: 415 ms
-  dT: '15'
+  ME: -22324.0
+  dME: 4.0
+  T: 471 ms
+  dT: '4'
   Jpi: 0+
   Year: 2004
   BR: [B-=100, B-n=38 6]
 
 49Ar:
-  ME: -17060.0
-  dME: 400.0
-  ME_est: true
-  T: 236 ms
-  dT: '8'
+  ME: -16974.0
+  dME: 4.0
+  T: 248 ms
+  dT: '4'
   Jpi: 3/2-#
   Year: 1989
   BR: [B-=100, B-n=29 6, 'B-2n ?']
 
 50Ar:
-  ME: -13230.0
-  dME: 500.0
-  ME_est: true
-  T: 106 ms
+  ME: -13168.0
+  dME: 8.0
+  T: 134 ms
   dT: '6'
   Jpi: 0+
   Year: 1989
@@ -200,42 +199,39 @@
   ME: -6490.0
   dME: 400.0
   ME_est: true
-  T: 30 ms
-  dT: '>200ns'
-  T_est: true
-  Jpi: 1/2-#
+  T: 54 ms
+  dT: '7'
+  Jpi: (1/2-)
   Year: 1989
-  BR: ['B- ?', 'B-n ?', 'B-2n ?']
+  BR: [B-=100, 'B-n ?', 'B-2n ?']
 
 52Ar:
   ME: -1380.0
-  dME: 600.0
+  dME: 400.0
   ME_est: true
-  T: 40 ms
-  dT: '>620ns'
-  T_est: true
+  T: 23 ms
+  dT: '3'
   Jpi: 0+
   Year: 2009
-  BR: ['B- ?', 'B-n ?', 'B-2n ?']
+  BR: [B-=100, 'B-n ?', 'B-2n ?']
 
 53Ar:
   ME: 6790.0
-  dME: 700.0
+  dME: 500.0
   ME_est: true
-  T: 20 ms
-  dT: '>620ns'
-  T_est: true
+  T: 8 ms
+  dT: '7'
   Jpi: 5/2-#
   Year: 2009
-  BR: ['B- ?', 'B-n ?', 'B-2n ?']
+  BR: [B-=100, 'B-n ?', 'B-2n ?']
 
 54Ar:
   ME: 12560.0
-  dME: 800.0
+  dME: 500.0
   ME_est: true
   T: 5 ms
   dT: '>400ns'
   T_est: true
   Jpi: 0+
   Year: 2018
-  BR: ['B- ?', 'B-n ?', 'B-2n ?']
+  BR: [B-=100, 'B-n ?', 'B-2n ?']

@@ -1,14 +1,14 @@
 293Og:
-  ME: 198800.0
-  dME: 710.0
+  ME: 198700.0
+  dME: 490.0
   ME_est: true
   T: 1 ms
   T_est: true
   Year: 2010
-  BR: ['A ?']
+  BR: [A=100]
 
 294Og:
-  ME: 199320.0
+  ME: 199170.0
   dME: 550.0
   ME_est: true
   T: 0.7 ms
@@ -18,8 +18,8 @@
   BR: [A~100, 'SF ?']
 
 295Og:
-  ME: 201370.0
-  dME: 660.0
+  ME: 201300.0
+  dME: 640.0
   ME_est: true
   T: 680 ms
   dT: '540'

@@ -35,7 +35,7 @@ const nubase = fetch(url('nuclides'));
 const predicted = optional('predicted');
 const island = optional('island');
 /**
- * The tables behind the nuclide list: NUBASE2020 { nuclides }, and the two made from the KTUY05 mass table, the
+ * The tables behind the nuclide list: NUBASE2026 { nuclides }, and the two made from the KTUY05 mass table, the
  * predicted nuclides { nuclides } and the shell energies { rows }. Those two are null when the site was built
  * without the table (scripts/build.py --no-ktuy writes null into both files).
  */

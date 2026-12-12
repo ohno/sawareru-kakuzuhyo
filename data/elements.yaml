@@ -173,7 +173,7 @@ elements:
     description_en: "The second most abundant element in the Earth's crust after oxygen; its name comes from the Latin for \"flint\" (silex). As the material for computer semiconductor chips and solar cells, it underpins modern electronics."
     isotopes:
       - [28, '天然の約92%・kg再定義に', "About 92% of natural silicon; used to redefine the kilogram"]
-      - [32, '宇宙線で生成・約157年', "Produced by cosmic rays; about 157 years"]
+      - [32, '宇宙線で生成・約160年', "Produced by cosmic rays; about 160 years"]
 
   - Z: 15
     symbol: P
@@ -218,7 +218,7 @@ elements:
     description_en: "A gas that makes up about 1% of the air, discovered in 1894 by Rayleigh and Ramsay. Its name comes from the Greek for \"lazy\", and because it hardly reacts at all, it is used in welding and as the fill gas in light bulbs."
     isotopes:
       - [40, '天然の約99.6%・K崩壊由来', "About 99.6% of natural argon; produced by the decay of K"]
-      - [39, '地下水の年代測定・約270年', "Dating groundwater; about 270 years"]
+      - [39, '地下水の年代測定・約300年', "Dating groundwater; about 300 years"]
 
   - Z: 19
     symbol: K
@@ -309,7 +309,7 @@ elements:
     isotopes:
       - [56, '天然の約92%・結合が非常に強い', "About 92% of natural iron; very tightly bound"]
       - [57, 'メスバウアー分光に利用', "Used in Mössbauer spectroscopy"]
-      - [60, '超新星の痕跡・約262万年', "Trace of supernovae; about 2.62 million years"]
+      - [60, '超新星の痕跡・約260万年', "Trace of supernovae; about 2.6 million years"]
 
   - Z: 27
     symbol: Co
@@ -435,7 +435,7 @@ elements:
     description_en: "Discovered in 1861 by Bunsen and Kirchhoff using spectroscopy, and named after the Latin word for \"deep red\" because of the red lines in its spectrum. It is used in atomic clocks and for dating rocks."
     isotopes:
       - [85, '天然の約72%', "About 72% of natural rubidium"]
-      - [87, '岩石の年代測定・約497億年', "Dating rocks; about 49.7 billion years"]
+      - [87, '岩石の年代測定・約496億年', "Dating rocks; about 49.6 billion years"]
 
   - Z: 38
     symbol: Sr
@@ -537,7 +537,7 @@ elements:
     isotopes:
       - [106, '天然の約27%', "About 27% of natural palladium"]
       - [103, 'がんの密封小線源治療', "Sealed-source radiation therapy for cancer"]
-      - [107, '核分裂生成物・約650万年', "Fission product; about 6.5 million years"]
+      - [107, '核分裂生成物・約590万年', "Fission product; about 5.9 million years"]
 
   - Z: 47
     symbol: Ag
@@ -801,7 +801,7 @@ elements:
     description_en: "Discovered by Cleve in 1879, it is named after Thule, an old name for Scandinavia. It is especially scarce even among the rare earths, and it is used as the source in portable X-ray devices and in lasers."
     isotopes:
       - [169, '唯一の安定同位体', "The only stable isotope"]
-      - [170, '携帯X線源・約129日', "Portable X-ray source; about 129 days"]
+      - [170, '携帯X線源・約128日', "Portable X-ray source; about 128 days"]
 
   - Z: 70
     symbol: Yb
@@ -1199,7 +1199,7 @@ elements:
     description: 1960年代にソ連のドゥブナとアメリカのバークレーがそれぞれ合成を報告し、原子核を発見したラザフォードにちなんで名付けられました。最初の超アクチノイド元素で、化学的にはハフニウムに似た性質をもつことが確かめられています。
     description_en: "In the 1960s, Dubna in the Soviet Union and Berkeley in the United States each reported synthesizing it, and it is named after Ernest Rutherford, who discovered the atomic nucleus. It is the first transactinide element, and its chemistry has been confirmed to be similar to that of hafnium."
     isotopes:
-      - [267, '既知で最長寿命・約2.5時間', "Longest-lived known isotope; about 2.5 hours"]
+      - [267, '既知で最長寿命・約55分', "Longest-lived known isotope; about 55 minutes"]
       - [261, '化学実験に使われる', "Used in chemistry experiments"]
 
   - Z: 105
@@ -1210,7 +1210,7 @@ elements:
     description: 1960年代末から1970年にかけてソ連とアメリカがそれぞれ合成を報告し、命名争いの末にロシアの研究都市ドゥブナにちなんで名付けられました。ドゥブナの合同原子核研究所は数多くの超重元素の発見で知られています。
     description_en: "From the late 1960s to 1970, the Soviet Union and the United States each reported synthesizing it, and after a naming dispute it was named after Dubna, a Russian science city. Dubna's Joint Institute for Nuclear Research is known for discovering many superheavy elements."
     isotopes:
-      - [268, '既知で最長寿命・約29時間', "Longest-lived known isotope; about 29 hours"]
+      - [268, '既知で最長寿命・約17時間', "Longest-lived known isotope; about 17 hours"]
       - [262, 'ニホニウムの崩壊系列に登場', "Appears in the decay chain of nihonium"]
 
   - Z: 106
@@ -1222,7 +1222,7 @@ elements:
     description_en: "Synthesized in 1974 by Ghiorso and colleagues at Berkeley by bombarding californium with oxygen, it is named after Glenn Seaborg. Seaborg was still alive when it was named, and it is considered the first element named after a living person."
     isotopes:
       - [263, '発見時に合成された同位体', "The isotope made in the discovery"]
-      - [269, '既知で最長寿命・約5分', "Longest-lived known isotope; about 5 minutes"]
+      - [269, '既知で最長寿命・約16分', "Longest-lived known isotope; about 16 minutes"]
 
   - Z: 107
     symbol: Bh
@@ -1234,7 +1234,7 @@ elements:
     isotopes:
       - [262, '発見時に合成された同位体', "The isotope made in the discovery"]
       - [266, '理研が直接合成し性質を確認', "Made directly at RIKEN, which confirmed its properties"]
-      - [270, '既知で最長寿命・約4分', "Longest-lived known isotope; about 4 minutes"]
+      - [270, '既知で最長寿命・約5分', "Longest-lived known isotope; about 5 minutes"]
 
   - Z: 108
     symbol: Hs
@@ -1245,7 +1245,7 @@ elements:
     description_en: "Synthesized at GSI in 1984 by bombarding lead with iron, it is named after Hassia, the Latin name for the German state of Hesse, where GSI is located. Although its lifetime is very short, chemistry experiments have been carried out on it, confirming that it behaves like a member of the same group as osmium."
     isotopes:
       - [265, '発見時に合成された同位体', "The isotope made in the discovery"]
-      - [269, '既知で最長寿命・約15秒', "Longest-lived known isotope; about 15 seconds"]
+      - [271, '既知で最長寿命・約70秒', "Longest-lived known isotope; about 70 seconds"]
       - [270, '変形核の二重魔法数とされる', "Considered a doubly magic deformed nucleus"]
 
   - Z: 109
@@ -1268,7 +1268,7 @@ elements:
     description_en: "Synthesized at GSI in 1994 by bombarding lead with nickel, it is named after the city of Darmstadt, where the institute is located. Its lifetimes are very short, and most of its isotopes decay in less than a second."
     isotopes:
       - [269, '発見時に合成された同位体', "The isotope made in the discovery"]
-      - [281, '比較的長寿命・約14秒', "Relatively long-lived; about 14 seconds"]
+      - [281, '比較的長寿命・約27秒', "Relatively long-lived; about 27 seconds"]
 
   - Z: 111
     symbol: Rg
@@ -1292,7 +1292,7 @@ elements:
     isotopes:
       - [277, '発見時に合成・理研でも確認', "Made in the discovery; also confirmed at RIKEN"]
       - [283, '化学実験に使われた', "Used in chemistry experiments"]
-      - [285, '長寿命・半減期約30秒', "Long-lived; half-life about 30 seconds"]
+      - [285, '長寿命・半減期約43秒', "Long-lived; half-life about 43 seconds"]
 
   - Z: 113
     symbol: Nh
@@ -1324,7 +1324,7 @@ elements:
     description_en: "In 2003, researchers from the Joint Institute for Nuclear Research in Dubna and the United States synthesized it by bombarding americium with calcium-48. It is named after the Moscow region, where the institute is located, and its atoms decay in less than a second."
     isotopes:
       - [288, '発見時に合成された同位体', "The isotope made in the discovery"]
-      - [290, '既知で最長寿命・約0.8秒', "Longest-lived known isotope; about 0.8 seconds"]
+      - [286, '既知で最長寿命・約80秒', "Longest-lived known isotope; about 80 seconds"]
 
   - Z: 116
     symbol: Lv

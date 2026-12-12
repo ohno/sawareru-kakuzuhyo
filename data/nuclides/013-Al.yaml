@@ -1,14 +1,28 @@
-21Al:
-  ME: 27090.0
-  dME: 600.0
+20Al:
+  ME: 41940.0
+  dME: 200.0
   ME_est: true
-  Jpi: 5/2+#
-  BR: ['p ?']
+  T: '>1.1 zs'
+  Jpi: 1-#
+  BR: [3p~100]
+
+21Al:
+  ME: 26050.0
+  dME: 14.0
+  T: 11 ys
+  dT: '11'
+  Jpi: (5/2+)
+  BR: [p=100]
+  Iso:
+    - Lbl: p
+      Ex: 6000.0
+      T: 617 ys
+      Jpi: (1/2+,7/2+)
+      BR: [3p=100]
 
 22Al:
-  ME: 18200.0
-  dME: 400.0
-  ME_est: true
+  ME: 18092.49
+  dME: 0.27
   T: 91.1 ms
   dT: '0.5'
   Jpi: (4)+
@@ -18,8 +32,8 @@
 23Al:
   ME: 6748.1
   dME: 0.3
-  T: 446 ms
-  dT: '6'
+  T: 452 ms
+  dT: '3'
   Jpi: 5/2+
   Year: 1969
   BR: [B+=100, B+p=1.22 5]
@@ -27,17 +41,17 @@
 24Al:
   ME: -48.81
   dME: 0.23
-  T: 2.053 s
+  T: 2.054 s
   dT: '0.004'
   Jpi: 4+
   Year: 1953
   BR: [B+=100, B+A=0.035 6, B+p=0.0016 3]
   Iso:
     - Lbl: m
-      Ex: 425.8
-      T: 130 ms
+      Ex: 425.81
+      T: 130.7 ms
       Jpi: 1+
-      BR: [IT=82.5 30, B+=17.5 30, B+A=0.028 6]
+      BR: [IT=69.6 7, B+=30.4 7, B+A=0.028 6]
 
 25Al:
   ME: -8915.97
@@ -52,15 +66,15 @@
   ME: -12210.14
   dME: 0.07
   T: 717 ky
-  dT: '24'
-  Jpi: 5+
+  dT: '17'
+  Jpi: 5+*
   Year: 1934
   BR: [B+=100]
   Iso:
     - Lbl: m
       Ex: 228.306
       T: 6346.0 ms
-      Jpi: 0+      T=1
+      Jpi: 0+*     T=1
       BR: [B+=100]
 
 27Al:
@@ -74,8 +88,8 @@
 28Al:
   ME: -16850.72
   dME: 0.05
-  T: 2.245 m
-  dT: '0.005'
+  T: 2.2411 m
+  dT: '0.0023'
   Jpi: 3+*
   Year: 1934
   BR: [B-=100]
@@ -92,8 +106,8 @@
 30Al:
   ME: -15864.1
   dME: 1.9
-  T: 3.62 s
-  dT: '0.06'
+  T: 3.685 s
+  dT: '0.032'
   Jpi: 3+*
   Year: 1961
   BR: [B-=100]
@@ -101,35 +115,35 @@
 31Al:
   ME: -14950.7
   dME: 2.2
-  T: 644 ms
-  dT: '25'
+  T: 645 ms
+  dT: '22'
   Jpi: 5/2+*
   Year: 1971
-  BR: [B-=100, B-n<1.6]
+  BR: [B-=100, B-n=0.8 5]
 
 32Al:
   ME: -11099.0
   dME: 7.0
-  T: 32.6 ms
-  dT: '0.5'
+  T: 31.75 ms
+  dT: '0.22'
   Jpi: 1+*
   Year: 1971
-  BR: [B-=100, B-n=0.7 5]
+  BR: [B-=100, B-n=0.42 9]
   Iso:
     - Lbl: m
-      Ex: 956.6
-      T: 200 ns
-      Jpi: (4+)
+      Ex: 956.7
+      T: 186.9 ns
+      Jpi: 4+#
       BR: [IT=100]
 
 33Al:
   ME: -8497.0
   dME: 7.0
-  T: 41.46 ms
-  dT: '0.09'
+  T: 41.62 ms
+  dT: '0.08'
   Jpi: 5/2+*
   Year: 1971
-  BR: [B-=100, B-n=8.5 7]
+  BR: [B-=100, B-n=8.6 6]
 
 34Al:
   ME: -2997.6
@@ -151,17 +165,25 @@
   dME: 7.0
   T: 38.16 ms
   dT: '0.21'
-  Jpi: (5/2+,3/2+)
+  Jpi: (5/2)+
   Year: 1979
   BR: [B-=100, B-n=35.8 17, 'B-2n ?']
 
 36Al:
   ME: 5950.0
   dME: 150.0
-  T: 90 ms
-  dT: '40'
+  T: 12 ms
+  dT: '2'
+  Jpi: 4-#
   Year: 1979
-  BR: [B-=100, B-n<31, 'B-2n ?']
+  BR: [B-=100, B-n=16 9, 'B-2n ?']
+  Iso:
+    - Lbl: m
+      Ex: 100.0
+      Ex_est: true
+      T: 6.6 ms
+      Jpi: 2-#
+      BR: [IT=100]
 
 37Al:
   ME: 9810.0
@@ -174,20 +196,27 @@
 
 38Al:
   ME: 16470.0
-  dME: 150.0
+  dME: 200.0
   ME_est: true
-  T: 9.0 ms
-  dT: '0.7'
+  T: 7.6 ms
+  dT: '0.6'
   Jpi: 0-#
   Year: 1989
   BR: [B-=100, B-n=84 19, 'B-2n ?']
+  Iso:
+    - Lbl: m
+      Ex: 300.0
+      Ex_est: true
+      T: 9.0 ms
+      Jpi: 5-#
+      BR: ['B-=?', 'IT ?']
 
 39Al:
   ME: 21490.0
   dME: 300.0
   ME_est: true
-  T: 7.6 ms
-  dT: '1.6'
+  T: 7.22 ms
+  dT: '0.31'
   Jpi: 5/2+#
   Year: 1989
   BR: [B-=100, B-n=97 22, 'B-2n ?']
@@ -196,22 +225,20 @@
   ME: 28820.0
   dME: 300.0
   ME_est: true
-  T: 10 ms
-  dT: '>260ns'
-  T_est: true
+  T: 5.7 ms
+  dT: '0.4'
   Year: 1996
-  BR: ['B- ?', 'B-n ?', 'B-2n ?']
+  BR: [B-=100, 'B-n ?', 'B-2n ?']
 
 41Al:
   ME: 34590.0
   dME: 400.0
   ME_est: true
-  T: 6 ms
-  dT: '>260ns'
-  T_est: true
+  T: 3.5 ms
+  dT: '0.9'
   Jpi: 5/2+#
   Year: 1997
-  BR: ['B- ?', 'B-n ?', 'B-2n ?']
+  BR: [B-=100, 'B-n ?', 'B-2n ?']
 
 42Al:
   ME: 41990.0
@@ -221,7 +248,7 @@
   dT: '>170ns'
   T_est: true
   Year: 2007
-  BR: ['B- ?', 'B-n ?', 'B-2n ?']
+  BR: [B-=100, 'B-n ?', 'B-2n ?']
 
 43Al:
   ME: 48270.0
@@ -232,4 +259,4 @@
   T_est: true
   Jpi: 5/2+#
   Year: 2007
-  BR: ['B- ?', 'B-n ?', 'B-2n ?']
+  BR: [B-=100, 'B-n ?', 'B-2n ?']

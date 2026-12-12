@@ -1,8 +1,13 @@
-"""Import NUBASE2020 into data/nuclides/*.yaml, one file per element. This rewrites the files and drops hand edits:
+"""Import NUBASE2026 into data/nuclides/*.yaml, one file per element. This rewrites the files and drops hand edits:
 run it only to start over or to move to a new NUBASE edition.
 
-Usage:  curl -o raw/nubase_4.mas20.txt https://www-nds.iaea.org/amdc/ame2020/nubase_4.mas20.txt
-        python scripts/import_nubase.py [file]      (default: raw/nubase_4.mas20.txt; then python scripts/build.py)
+NUBASE2026 no longer has the year of discovery, so the years come from NUBASE2020, for the nuclides it dates (the
+FRIB Discovery of Nuclides list fills in the rest when the site is built).
+
+Usage:  curl -o raw/nubase.mas26.txt https://nds.iaea.org/amdc/ame2026/nubase.mas26.txt
+        curl -o raw/nubase_4.mas20.txt https://www-nds.iaea.org/amdc/ame2020/nubase_4.mas20.txt
+        python scripts/import_nubase.py [file [file of the years]]
+            (default: raw/nubase.mas26.txt and raw/nubase_4.mas20.txt; then python scripts/build.py)
 """
 import re
 import sys
@@ -12,7 +17,8 @@ import yaml
 
 from build import DATA, ROOT, UNIT_S, parse_num, relation
 
-URL = "https://www-nds.iaea.org/amdc/ame2020/nubase_4.mas20.txt"
+URL = "https://nds.iaea.org/amdc/ame2026/nubase.mas26.txt"
+YEARS_URL = "https://www-nds.iaea.org/amdc/ame2020/nubase_4.mas20.txt"  # the last edition with years of discovery
 DST = DATA / "nuclides"
 
 # Discovery years that are evidently wrong in NUBASE2020, replaced by the FRIB Discovery of Nuclides Project
@@ -72,10 +78,28 @@ def decay(text):
     return abundance, modes
 
 
+def discovery_years(path):
+    """(Z, A) -> year of discovery of the ground state, from NUBASE2020 (columns 115-118)"""
+    years = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line or line.startswith("#"):
+            continue
+        line = line.ljust(209)
+        z, i = int(col(line, 5, 8)[:3]), int(col(line, 5, 8)[3])
+        disc = col(line, 115, 118)
+        if i == 0 and disc.isdigit():
+            years[(z, int(col(line, 1, 3)))] = int(disc)
+    return years
+
+
 def main():
     src = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "raw" / Path(URL).name
     if not src.exists():
         raise SystemExit(f"{src} is missing: download {URL}")
+    years_src = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "raw" / Path(YEARS_URL).name
+    if not years_src.exists():
+        raise SystemExit(f"{years_src} is missing: download {YEARS_URL} (NUBASE2020, for the years of discovery)")
+    years = discovery_years(years_src)
     ground, isomers, symbols = {}, {}, {}
     for line in src.read_text(encoding="utf-8").splitlines():
         if not line or line.startswith("#"):
@@ -85,7 +109,7 @@ def main():
         z, i = int(col(line, 5, 8)[:3]), int(col(line, 5, 8)[3])
         symbols[z] = re.sub(r"^\d+", "", col(line, 12, 16))
         hl = half_life(col(line, 70, 78), col(line, 79, 80), col(line, 82, 88))
-        jpi, disc = col(line, 89, 102), col(line, 115, 118)
+        jpi = col(line, 89, 102)
         abundance, modes = decay(col(line, 120, 209))
         if i == 0:
             e = {}
@@ -100,8 +124,8 @@ def main():
             e.update(hl)
             if jpi:
                 e["Jpi"] = jpi
-            if disc.isdigit():
-                e["Year"] = YEAR_ERRATA[(z, a)][0] if (z, a) in YEAR_ERRATA else int(disc)
+            if (z, a) in years:
+                e["Year"] = YEAR_ERRATA[(z, a)][0] if (z, a) in YEAR_ERRATA else years[(z, a)]
             if abundance is not None:
                 e["IS"] = abundance
             if modes:

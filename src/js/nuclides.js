@@ -1,4 +1,4 @@
-// The list of nuclides the chart draws: the NUBASE2020 ground states, completed with what follows from their masses
+// The list of nuclides the chart draws: the NUBASE2026 ground states, completed with what follows from their masses
 // and with the other data files. One record per nuclide:
 //
 //   from data/nuclides.json (scripts/build.py)
@@ -15,7 +15,7 @@
 //     ub              never discovered and, by NUBASE's own estimate, not even bound (e.g. ³Li, ⁵Be, ⁶B)
 //     rk, rkRef, rkDoi   first identified at RIKEN: year, paper, DOI
 //     fd              discovered by the FRIB list alone (NUBASE2020 gives no year): { lab, ref, doi }; y is FRIB's year
-//     x               missing from NUBASE2020 (found since, by the FRIB list): a bare entry
+//     x               missing from NUBASE2026 (found since, by the FRIB list): a bare entry
 //     p, mk           predicted by the KTUY05 mass formula and not yet discovered; the mass is KTUY05's
 //     isl             of an element not yet discovered (Z > 118): shown only with the island of stability
 //     fyc, fyi        cumulative and independent yield in the thermal fission of ²³⁵U
@@ -41,8 +41,9 @@ export async function loadNuclides() {
 const byZN = (nuclides) => new Map(nuclides.map((nuc) => [nuclideKey(nuc.z, nuc.n), nuc]));
 
 /**
- * Adds the discoveries of the FRIB Discovery of Nuclides Project. A nuclide counts as discovered when NUBASE2020 or
- * this list records its discovery (NUBASE2020's year comes first); those missing from NUBASE2020 are appended as bare
+ * Adds the discoveries of the FRIB Discovery of Nuclides Project. A nuclide counts as discovered when NUBASE2020 (the
+ * last edition with years of discovery) or this list records its discovery (NUBASE2020's year comes first); those
+ * missing from NUBASE2026 are appended as bare
  * entries (flag x). The nuclides credited to RIKEN are marked (rk).
  */
 function addDiscoveries(nuclides) {
@@ -68,7 +69,7 @@ function addDiscoveries(nuclides) {
 /**
  * Adds the not-yet-discovered nuclei that the KTUY05 mass formula predicts to be bound (rows [Z, N, mass excess],
  * out to its drip lines, N ≤ 200) — the yellow blocks of RIKEN's LEGO chart, whose heights came from the same
- * formula. Nuclides missing from NUBASE2020 (flag x) take their mass from it too.
+ * formula. Nuclides missing from NUBASE2026 (flag x) take their mass from it too.
  */
 function addPredicted(nuclides, rows) {
   const known = byZN(nuclides);

@@ -1,21 +1,21 @@
 291Ts:
-  ME: 191650.0
-  dME: 600.0
+  ME: 191920.0
+  dME: 510.0
   ME_est: true
   T: 2 ms
   T_est: true
   BR: ['A ?', 'SF ?']
 
 292Ts:
-  ME: 193620.0
-  dME: 670.0
+  ME: 193780.0
+  dME: 620.0
   ME_est: true
   T: 10 ms
   T_est: true
   BR: ['A ?', 'SF ?']
 
 293Ts:
-  ME: 194430.0
+  ME: 194620.0
   dME: 780.0
   ME_est: true
   T: 25 ms
@@ -24,8 +24,8 @@
   BR: [A=100]
 
 294Ts:
-  ME: 196400.0
-  dME: 590.0
+  ME: 196740.0
+  dME: 600.0
   ME_est: true
   T: 70 ms
   dT: '30'

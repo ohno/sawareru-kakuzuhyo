@@ -9,7 +9,7 @@ import { LEGO_PALETTE, SUPERSCRIPTS, cssRgb, inkFor } from './nuclear.js';
 import { icon } from './icons.js';
 import { tr, EN } from './i18n.js';
 
-const U_KEV = 931494.10242; // atomic mass unit in keV (for atomic weights from mass excesses)
+const U_KEV = 931494.10372; // atomic mass unit in keV, CODATA 2022 as in AME2026 (for atomic weights from mass excesses)
 const MAJOR = [1, 8, 26, 47, 82, 92, 113]; // elements named beside the column
 const COLUMN_N = -4; // where the column stands: between the numbers of the Z axis and the first column of the board
 // the lanthanides and actinides: their place in group 3 of the table (row, column 2) and their own row below it

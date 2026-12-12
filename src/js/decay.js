@@ -56,12 +56,13 @@ function rangeOf(op, val) {
 
 /**
  * Whether branch d is surely the largest of `among`: no other can be as large, by the ranges of their ratios. Not so
- * for ²³⁰Np, β⁺ < 97 % beside α > 3 %: either could be the larger.
+ * for ²³¹Am, β⁺ = 50(40) % beside α = 50(40) %, nor for ²³⁰Np, α and β⁺ without a value: either could be the larger.
  */
 const surelyLargest = (d, among) => among.every((o) => o === d || o.hi < d.lo || (o.hi === d.lo && (o.lo < o.hi || d.lo < d.hi)));
 /**
  * The main branch: the one surely the largest, or else the one with the largest known ratio (the main route then takes
- * it as one example of a path, step flag `unsure`). The first finds ²³²Pu's EC, which has no value but is at least 80 %.
+ * it as one example of a path, step flag `unsure`). The first also finds a branch without a value that the others leave
+ * the most to (NUBASE2020's ²³²Pu: EC with no value beside α < 20 %, at least 80 %).
  */
 const mainOf = (all) => all.find((d) => surelyLargest(d, all)) ?? all.reduce(larger);
 
@@ -167,8 +168,8 @@ export class DecayGraph {
       out[same] = keep;
     }
     // A ratio without a value is bounded by the others, as the branches share out all the decays (100 %): it is at most
-    // what they leave at least, and at least what they leave at most (²³²Pu: EC with no value beside α < 20 % is at least
-    // 80 %). Where the β ratio could not be taken net of its delayed branches (netBeta), they are parts of it: they
+    // what they leave at least, and at least what they leave at most (NUBASE2020's ²³²Pu: EC with no value beside α < 20 %
+    // is at least 80 %). Where the β ratio could not be taken net of its delayed branches (netBeta), they are parts of it: they
     // do not count in that share, the β ratio is at least their sum, and a delayed branch without a value is at most
     // the β ratio. That β ratio is then compared with the others by what it leaves to its own daughter.
     const netted = new Set(out.flatMap((x) => x.delayed || []));

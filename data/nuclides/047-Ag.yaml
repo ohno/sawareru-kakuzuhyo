@@ -1,5 +1,5 @@
 92Ag:
-  ME: -37530.0
+  ME: -38230.0
   dME: 400.0
   ME_est: true
   T: 1 ms
@@ -22,34 +22,33 @@
   ME: -52400.0
   dME: 400.0
   ME_est: true
-  T: 27 ms
-  dT: '2'
+  T: 26.2 ms
+  dT: '0.9'
   Jpi: 0+#
   Year: 1994
-  BR: [B+=100, B+p<0.2]
+  BR: [B+=100, B+p=0.12 7]
   Iso:
     - Lbl: m
       Ex: 1350.0
       Ex_est: true
-      T: 470 ms
+      T: 484 ms
       Jpi: (7+)
-      BR: [B+=100, B+p=17.0 6]
+      BR: [B+=100, B+p=16.5 5]
     - Lbl: n
-      Ex: 6500.0
+      Ex: 6390.0
       Ex_est: true
       T: 400 ms
       Jpi: (21+)
-      BR: [B+=95.4 7, B+p~27, p=4.1 6, 2p=0.5 3]
+      BR: [B+=95.4 7, p=4.1 6, 2p=0.5 3, B+p~27]
 
 95Ag:
-  ME: -59910.0
-  dME: 400.0
-  ME_est: true
-  T: 1.78 s
-  dT: '0.06'
+  ME: -59743.2
+  dME: 1.4
+  T: 1.851 s
+  dT: '0.017'
   Jpi: (9/2+)
   Year: 1994
-  BR: [B+=100, B+p=2.3 2]
+  BR: [B+=100, B+p=1.88 4]
   Iso:
     - Lbl: m
       Ex: 344.2
@@ -68,17 +67,16 @@
       BR: [IT=100]
 
 96Ag:
-  ME: -64510.0
-  dME: 90.0
-  T: 4.45 s
-  dT: '0.03'
+  ME: -64656.4
+  dME: 0.8
+  T: 4.449 s
+  dT: '0.022'
   Jpi: (8)+
   Year: 1982
   BR: [B+=100, B+p=4.2 4]
   Iso:
     - Lbl: m
-      Ex: 0.0
-      Ex_est: true
+      Ex: 114.6
       T: 6.9 s
       Jpi: (2+)
       BR: [B+=100, B+p=14.9 18]
@@ -89,18 +87,18 @@
       BR: [IT=100]
     - Lbl: p
       Ex: 2686.7
-      T: 1.561 μs
+      T: 1.557 μs
       Jpi: (15+)
       BR: [IT=100]
     - Lbl: q
-      Ex: 6951.8
+      Ex: 6951.7
       T: 132 ns
       Jpi: (19+)
       BR: [IT=100]
 
 97Ag:
-  ME: -70904.0
-  dME: 12.0
+  ME: -70935.2
+  dME: 1.4
   T: 25.5 s
   dT: '0.3'
   Jpi: (9/2)+*
@@ -108,16 +106,16 @@
   BR: [B+=100]
   Iso:
     - Lbl: m
-      Ex: 620.0
+      Ex: 650.0
       T: 100 ms
       Jpi: 1/2-#
-      BR: ['IT ?']
+      BR: [IT=100]
 
 98Ag:
-  ME: -73070.0
-  dME: 30.0
-  T: 47.5 s
-  dT: '0.3'
+  ME: -73076.0
+  dME: 26.0
+  T: 47.54 s
+  dT: '0.26'
   Jpi: (6)+*
   Year: 1978
   BR: [B+=100, B+p=0.0012 5]
@@ -129,8 +127,8 @@
       BR: [IT=100]
 
 99Ag:
-  ME: -76712.0
-  dME: 6.0
+  ME: -76709.0
+  dME: 3.0
   T: 2.07 m
   dT: '0.05'
   Jpi: (9/2)+*
@@ -154,9 +152,9 @@
   Iso:
     - Lbl: m
       Ex: 15.52
-      T: 2.24 m
+      T: 2.30 m
       Jpi: (2)+
-      BR: ['B+=?', 'IT ?']
+      BR: [B+~100, 'IT ?']
 
 101Ag:
   ME: -81334.0
@@ -249,8 +247,8 @@
       BR: [B+=100, 'IT ?']
 
 107Ag:
-  ME: -88406.7
-  dME: 2.4
+  ME: -88409.4
+  dME: 1.2
   T: stable
   Jpi: 1/2-*
   Year: 1924
@@ -263,8 +261,8 @@
       BR: [IT=100]
 
 108Ag:
-  ME: -87606.8
-  dME: 2.4
+  ME: -87609.5
+  dME: 1.2
   T: 2.382 m
   dT: '0.011'
   Jpi: 1+*
@@ -278,8 +276,8 @@
       BR: [B+=91.3 9, IT=8.7 9]
 
 109Ag:
-  ME: -88719.4
-  dME: 1.3
+  ME: -88718.9
+  dME: 0.4
   T: stable
   Jpi: 1/2-*
   Year: 1924
@@ -292,13 +290,13 @@
       BR: [IT=100]
 
 110Ag:
-  ME: -87457.3
-  dME: 1.3
+  ME: -87456.8
+  dME: 0.4
   T: 24.56 s
   dT: '0.11'
   Jpi: 1+*
   Year: 1937
-  BR: [B-~100, EC=0.30 6]
+  BR: [B-=99.70 6, EC=0.30 6]
   Iso:
     - Lbl: m
       Ex: 1.112
@@ -307,15 +305,15 @@
       BR: [IT=100]
     - Lbl: n
       Ex: 117.59
-      T: 249.863 d
+      T: 249.87 d
       Jpi: 6+*
       BR: [B-=98.67 8, IT=1.33 8]
 
 111Ag:
-  ME: -88215.4
+  ME: -88215.5
   dME: 1.5
-  T: 7.433 d
-  dT: '0.010'
+  T: 7.4236 d
+  dT: '0.0011'
   Jpi: 1/2-*
   Year: 1937
   BR: [B-=100]
@@ -327,8 +325,8 @@
       BR: [IT=99.3 2, B-=0.7 2]
 
 112Ag:
-  ME: -86583.7
-  dME: 2.4
+  ME: -86584.8
+  dME: 0.3
   T: 3.130 h
   dT: '0.008'
   Jpi: 2-*
@@ -336,8 +334,8 @@
   BR: [B-=100]
 
 113Ag:
-  ME: -87027.0
-  dME: 17.0
+  ME: -86960.4
+  dME: 2.7
   T: 5.37 h
   dT: '0.05'
   Jpi: 1/2-*
@@ -347,15 +345,15 @@
     - Lbl: m
       Ex: 43.5
       T: 68.7 s
-      Jpi: 7/2+
+      Jpi: 7/2+*
       BR: [IT=64 7, B-=36 7]
 
 114Ag:
-  ME: -84931.0
-  dME: 5.0
+  ME: -84923.4
+  dME: 1.2
   T: 4.6 s
   dT: '0.1'
-  Jpi: 1+
+  Jpi: 1+*
   Year: 1958
   BR: [B-=100]
   Iso:
@@ -366,61 +364,61 @@
       BR: [IT=100]
 
 115Ag:
-  ME: -84983.0
-  dME: 18.0
+  ME: -84949.3
+  dME: 2.5
   T: 20.0 m
   dT: '0.5'
-  Jpi: 1/2-
+  Jpi: 1/2-*
   Year: 1949
   BR: [B-=100]
   Iso:
     - Lbl: m
-      Ex: 41.16
+      Ex: 41.04
       T: 18.0 s
-      Jpi: 7/2+
+      Jpi: 7/2+*
       BR: [B-=79.0 3, IT=21.0 3]
 
 116Ag:
-  ME: -82543.0
-  dME: 3.0
+  ME: -82543.6
+  dME: 2.2
   T: 3.83 m
   dT: '0.08'
-  Jpi: (0-)
+  Jpi: 1-*
   Year: 1958
   BR: [B-=100]
   Iso:
     - Lbl: m
       Ex: 47.9
       T: 20 s
-      Jpi: (3+)
+      Jpi: 4+*
       BR: [B-=93 4, IT=7 4]
     - Lbl: n
       Ex: 129.8
       T: 9.3 s
-      Jpi: (6-)
+      Jpi: 7-*
       BR: [B-=92 4, IT=8 4]
 
 117Ag:
-  ME: -82182.0
-  dME: 14.0
-  T: 73.6 s
-  dT: '1.4'
-  Jpi: 1/2-#
+  ME: -82187.5
+  dME: 2.1
+  T: 72.8 s
+  dT: '0.2'
+  Jpi: 1/2-*
   Year: 1958
   BR: [B-=100]
   Iso:
     - Lbl: m
-      Ex: 28.6
+      Ex: 28.95
       T: 5.34 s
-      Jpi: 7/2+#
+      Jpi: 7/2+*
       BR: [B-=94.0 15, IT=6.0 15]
 
 118Ag:
-  ME: -79553.8
-  dME: 2.5
+  ME: -79541.9
+  dME: 3.0
   T: 3.76 s
   dT: '0.15'
-  Jpi: (2-)
+  Jpi: 4+*
   Year: 1967
   BR: [B-=100]
   Iso:
@@ -430,59 +428,62 @@
       Jpi: (1,2)-
       BR: [IT=100]
     - Lbl: n
-      Ex: 127.63
-      T: 2.0 s
-      Jpi: (5+)
-      BR: [B-=59 3, IT=41 3]
+      Ex: 113.0
+      T: 5.6 s
+      Jpi: 0-*
+      BR: ['B-=?', 'IT ?']
     - Lbl: p
+      Ex: 127.63
+      T: 1.92 s
+      Jpi: 7-*
+      BR: [B-=59 3, IT=41 3]
+    - Lbl: q
       Ex: 279.37
       T: ~0.1 μs
       Jpi: (3+)
       BR: [IT=100]
 
 119Ag:
-  ME: -78646.0
-  dME: 15.0
+  ME: -78650.9
+  dME: 2.1
   T: 6.0 s
   dT: '0.5'
-  Jpi: 1/2-#
+  Jpi: 1/2-*
   Year: 1975
   BR: [B-=100]
   Iso:
     - Lbl: m
-      Ex: 20.0
-      Ex_est: true
+      Ex: 33.4
       T: 2.1 s
-      Jpi: 7/2+#
+      Jpi: 7/2+*
       BR: [B-=100]
 
 120Ag:
-  ME: -75652.0
-  dME: 4.0
+  ME: -75674.0
+  dME: 2.7
   T: 1.52 s
   dT: '0.07'
-  Jpi: 4(+)
+  Jpi: 4+*
   Year: 1971
-  BR: [B-=100, B-n<0.003]
+  BR: [B-=100, B-n=0.0015 9]
   Iso:
     - Lbl: m
-      Ex: 0.0
-      Ex_est: true
+      Ex: 115.0
       T: 940 ms
-      Jpi: (0-,1-)
+      Jpi: 0-*
       BR: ['B-=?', 'IT ?', 'B-n ?']
     - Lbl: n
       Ex: 203.2
       T: 384 ms
-      Jpi: 7(-)
+      Jpi: 7-*
       BR: [IT=68 10, B-=32 10, 'B-n ?']
 
 121Ag:
-  ME: -74403.0
-  dME: 12.0
+  ME: -74404.0
+  dME: 9.0
   T: 777 ms
   dT: '10'
-  Jpi: 7/2+#
+  Jpi: 7/2+*
   Year: 1982
   BR: [B-=100, B-n=0.080 13]
   Iso:
@@ -490,49 +491,41 @@
       Ex: 20.0
       Ex_est: true
       T: 200 ms
-      Jpi: 1/2-#
+      Jpi: 1/2-*
       BR: ['B- ?', 'IT ?', 'B-n ?']
 
 122Ag:
-  ME: -71110.0
-  dME: 40.0
+  ME: -71220.0
+  dME: 5.0
   T: 529 ms
-  dT: '13'
-  Jpi: (3+)
+  dT: '12'
+  Jpi: (1-)
   Year: 1978
   BR: [B-=100, B-n=0.186 10]
   Iso:
     - Lbl: m
-      Ex: 80.0
-      Ex_est: true
-      T: 550 ms
-      Jpi: (1-)
-      BR: [B-=100, 'IT ?', 'B-n=?']
-    - Lbl: n
-      Ex: 80.0
-      Ex_est: true
-      T: 200 ms
-      Jpi: (9-)
-      BR: [B-=100, 'IT ?', 'B-n ?']
-    - Lbl: p
-      Ex: 171.0
-      Ex_est: true
+      Ex: 91.0
       T: 6.3 μs
       Jpi: (1+)
       BR: [IT=100]
+    - Lbl: n
+      Ex: 304.0
+      T: 200 ms
+      Jpi: (9-)
+      BR: [B-=100, 'IT ?', 'B-n ?']
 
 123Ag:
-  ME: -69570.0
-  dME: 30.0
-  T: 294 ms
+  ME: -69603.0
+  dME: 4.0
+  T: 302 ms
   dT: '5'
   Jpi: (7/2+)*
   Year: 1976
-  BR: [B-=100, B-n=0.56 5]
+  BR: [B-=100, B-n=0.85 15]
   Iso:
     - Lbl: m
-      Ex: 59.5
-      T: 100 ms
+      Ex: 59.3
+      T: 200 ms
       Jpi: (1/2-)*
       BR: [B-=100, 'B-n ?']
     - Lbl: n
@@ -541,23 +534,22 @@
       T: 202 ns
       BR: [IT=100]
     - Lbl: p
-      Ex: 1472.8
+      Ex: 1473.9
       T: 393 ns
       Jpi: (17/2-)
       BR: [IT=100]
 
 124Ag:
-  ME: -66230.0
-  dME: 250.0
+  ME: -66200.0
+  dME: 7.0
   T: 177.9 ms
   dT: '2.6'
   Jpi: (2-)
   Year: 1984
-  BR: [B-=100, B-n=1.3 9]
+  BR: [B-=100, B-n=1.7 7]
   Iso:
     - Lbl: m
-      Ex: 50.0
-      Ex_est: true
+      Ex: 188.3
       T: 144 ms
       Jpi: 9-#
       BR: [B-=100, 'B-n ?']
@@ -573,19 +565,19 @@
       BR: [IT=100]
 
 125Ag:
-  ME: -64520.0
-  dME: 430.0
-  T: 160 ms
-  dT: '5'
+  ME: -64268.0
+  dME: 4.0
+  T: 170 ms
+  dT: '3'
   Jpi: (9/2+)*
   Year: 1994
-  BR: [B-=100, B-n=11.8 10]
+  BR: [B-=100, B-n=1.2 2]
   Iso:
     - Lbl: m
       Ex: 97.1
-      T: 50 ms
+      T: 159 ms
       Jpi: (1/2-)*
-      BR: ['B- ?', 'IT ?', 'B-n ?']
+      BR: [B-~100, 'IT ?', B-n=4.6 10]
     - Lbl: n
       Ex: 1501.2
       T: 491 ns
@@ -605,9 +597,9 @@
     - Lbl: m
       Ex: 100.0
       Ex_est: true
-      T: 108.4 ms
+      T: 104.5 ms
       Jpi: 9-#
-      BR: [B-=100, 'IT ?', 'B-n ?']
+      BR: [B-=100, 'IT ?', B-n=3.8 2]
     - Lbl: n
       Ex: 254.8
       T: 27 μs
@@ -618,14 +610,14 @@
   ME: -58650.0
   dME: 200.0
   ME_est: true
-  T: 89 ms
-  dT: '2'
+  T: 89.1 ms
+  dT: '0.9'
   Jpi: (9/2+)*
   Year: 1995
-  BR: [B-=100, B-n=14.6 15]
+  BR: [B-=100, B-n=5.5 2]
   Iso:
     - Lbl: m
-      Ex: 20.0
+      Ex: 100.0
       Ex_est: true
       T: 20 ms
       Jpi: (1/2-)*
@@ -640,48 +632,54 @@
   ME: -54710.0
   dME: 300.0
   ME_est: true
-  T: 60 ms
-  dT: '3'
-  Jpi: 3+#
+  T: 64.6 ms
+  dT: '1.3'
+  Jpi: 9-#
   Year: 2000
-  BR: [B-=100, B-n=20 5, 'B-2n ?']
+  BR: [B-=100, B-n=9.3 5, 'B-2n ?']
+  Iso:
+    - Lbl: m
+      Ex: 2104.0
+      T: 1.60 μs
+      Jpi: 16-#
+      BR: [IT=100]
 
 129Ag:
   ME: -51870.0
   dME: 400.0
   ME_est: true
-  T: 49.9 ms
-  dT: '3.5'
+  T: 53.1 ms
+  dT: '1.2'
   Jpi: 9/2+#
   Year: 2000
-  BR: [B-=100, B-n<20]
+  BR: [B-=100, B-n=19.1 13]
   Iso:
     - Lbl: m
       Ex: 20.0
       Ex_est: true
       T: 10 ms
       Jpi: 1/2-#
-      BR: ['B- ?', 'B-n ?']
+      BR: [B-=100, 'B-n ?']
 
 130Ag:
   ME: -45900.0
   dME: 420.0
   ME_est: true
-  T: 40.6 ms
-  dT: '4.5'
+  T: 43.0 ms
+  dT: '2.5'
   Jpi: 1-#
   Year: 2000
-  BR: [B-=100, 'B-n ?', 'B-2n ?']
+  BR: [B-=100, B-n=66 6, B-2n=2.5 15]
 
 131Ag:
   ME: -40750.0
   dME: 500.0
   ME_est: true
   T: 35 ms
-  dT: '8'
+  dT: '4'
   Jpi: 9/2+#
   Year: 2013
-  BR: [B-=100, 'B-n ?', B-2n=10]
+  BR: [B-=100, B-n=96 4, B-2n=3.0 17]
 
 132Ag:
   ME: -34400.0
@@ -697,5 +695,7 @@
   ME: -29080.0
   dME: 500.0
   ME_est: true
+  T: 25 ms
+  T_est: true
   Jpi: 9/2+#
-  BR: ['B- ?', 'B-n ?']
+  BR: [B-=100, 'B-n ?']

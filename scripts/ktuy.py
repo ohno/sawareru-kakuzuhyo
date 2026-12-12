@@ -2,7 +2,7 @@
 Nuclear Data Center), downloaded at build time (it is not kept in the repository), and the two files build.py makes
 from it:
 
-  predicted.json  {nuclides: [[Z, N, mass excess in keV], ...]}: the nuclides with 1 <= Z <= 126 that NUBASE2020
+  predicted.json  {nuclides: [[Z, N, mass excess in keV], ...]}: the nuclides with 1 <= Z <= 126 that NUBASE2026
                   does not list and that the model binds (Sn, S2n, Sp, S2p > 0 from the table's own masses; one
                   whose neighbour is missing from the table is left out). The table stops at N = 200.
   island.json     {rows: [[Z, first N, Esh(N), Esh(N + 1), ...], ...]}: the shell energy (MeV) over the superheavy
